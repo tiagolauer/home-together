@@ -3,6 +3,7 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Locations;
+using StardewValley.Menus;
 
 namespace HomeTogether.DevHarness;
 
@@ -20,6 +21,7 @@ public sealed class ModEntry : Mod
     private static readonly Vector2 AwayTile = new(30, 60);
 
     private FarmSnapshot? before;
+    private bool sleptWithHarness;
     private CommandFile? commandFile;
     private HomeTogetherBridge? bridge;
     private FarmSetup? setup;
@@ -44,7 +46,8 @@ public sealed class ModEntry : Mod
             ["htdev_home"] = OnHome,
             ["htdev_talk"] = OnTalk,
             ["htdev_say"] = OnSay,
-            ["htdev_request"] = OnRequest
+            ["htdev_request"] = OnRequest,
+            ["htdev_daystart"] = OnDayStart
         };
 
         foreach ((string name, Action<string, string[]> handler) in handlers)
@@ -56,6 +59,12 @@ public sealed class ModEntry : Mod
     [EventPriority(EventPriority.High + 1)]
     private void OnDayStartedEarly(object? sender, DayStartedEventArgs e)
     {
+        if (sleptWithHarness)
+        {
+            sleptWithHarness = false;
+            FarmSetup.DryWaterSpots();
+        }
+
         before = FarmSnapshot.Take(BirthdayNpc);
         Monitor.Log($"BEFORE {before}", LogLevel.Info);
     }
@@ -118,10 +127,37 @@ public sealed class ModEntry : Mod
         if (!Context.IsWorldReady)
             return;
 
+        CloseDialogue();
         FarmHouse home = Utility.getHomeOfFarmer(Game1.player);
         Point bed = home.GetPlayerBedSpot();
         Game1.warpFarmer(home.NameOrUniqueName, bed.X, bed.Y, false);
-        DelayedAction.functionAfterDelay(() => Helper.Reflection.GetMethod(Game1.currentLocation, StartSleepMethod).Invoke(), SleepDelayMs);
+        sleptWithHarness = true;
+        DelayedAction.functionAfterDelay(GoToSleep, SleepDelayMs);
+    }
+
+    private static void CloseDialogue()
+    {
+        if (Game1.activeClickableMenu is DialogueBox box)
+            box.closeDialogue();
+
+        Game1.exitActiveMenu();
+        Game1.dialogueUp = false;
+        Game1.currentSpeaker = null;
+    }
+
+    private void GoToSleep()
+    {
+        Game1.player.isInBed.Value = true;
+        Helper.Reflection.GetMethod(Game1.currentLocation, StartSleepMethod).Invoke();
+    }
+
+    private void OnDayStart(string command, string[] args)
+    {
+        if (!Context.IsWorldReady || !Context.IsMainPlayer || bridge is null)
+            return;
+
+        if (bridge.TryStartDay())
+            Monitor.Log("Ran Home Together's day start for every online farmer.", LogLevel.Info);
     }
 
     private void OnReport(string command, string[] args)
