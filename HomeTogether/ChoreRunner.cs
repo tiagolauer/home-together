@@ -5,6 +5,9 @@ namespace HomeTogether;
 
 public sealed class ChoreRunner
 {
+    private const double MinChance = 0;
+    private const double MaxChance = 1;
+
     private readonly IReadOnlyList<IChore> chores;
     private readonly IMonitor monitor;
 
@@ -57,7 +60,7 @@ public sealed class ChoreRunner
         if (!config.SpousePreferences)
             return settings.DailyChance;
 
-        return Math.Clamp(settings.DailyChance * profile.WeightFor(id), 0, 1);
+        return Math.Clamp(settings.DailyChance * profile.WeightFor(id), MinChance, MaxChance);
     }
 
     private ChoreResult Execute(IChore chore, ChoreContext context)

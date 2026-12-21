@@ -12,6 +12,7 @@ public sealed class SpouseProfileAsset
 
     private readonly IModHelper helper;
     private readonly IMonitor monitor;
+    private readonly HashSet<string> reportedMissingKeys = new();
 
     public SpouseProfileAsset(IModHelper helper, IMonitor monitor, IManifest manifest)
     {
@@ -55,7 +56,8 @@ public sealed class SpouseProfileAsset
             Translation translation = helper.Translation.Get(key);
             if (!translation.HasValue())
             {
-                monitor.Log($"Default profile '{spouse}' points to missing translation '{key}'.", LogLevel.Warn);
+                if (reportedMissingKeys.Add(key))
+                    monitor.Log($"Default profile '{spouse}' points to missing translation '{key}'.", LogLevel.Warn);
                 continue;
             }
 

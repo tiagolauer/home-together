@@ -18,6 +18,11 @@ public sealed class SpouseProfile
         this.choreLines = choreLines;
     }
 
+    public static SpouseProfile Neutral { get; } = new(
+        new Dictionary<ChoreId, double>(),
+        Array.Empty<string>(),
+        new Dictionary<ChoreId, IReadOnlyList<string>>());
+
     public double WeightFor(ChoreId id) => weights.TryGetValue(id, out double weight) ? weight : NeutralWeight;
 
     public string? PickIntro(Random random) => Pick(intros, random);

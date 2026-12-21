@@ -15,16 +15,32 @@ public sealed class SpouseProfileResolver
         this.monitor = monitor;
     }
 
-    public SpouseProfile Resolve(NPC spouse)
+    public Result<SpouseProfile> Resolve(NPC spouse)
     {
-        Dictionary<string, SpouseProfileData> profiles = Game1.content.Load<Dictionary<string, SpouseProfileData>>(assetName);
+        Result<Dictionary<string, SpouseProfileData>> loaded = Load();
+        if (!loaded.IsSuccess || loaded.Value is null)
+            return Result<SpouseProfile>.Fail(loaded.Error ?? $"could not load {assetName}");
+
+        Dictionary<string, SpouseProfileData> profiles = loaded.Value;
         profiles.TryGetValue(SpouseProfileAsset.DefaultProfileKey, out SpouseProfileData? fallback);
         profiles.TryGetValue(spouse.Name, out SpouseProfileData? own);
 
-        return new SpouseProfile(
+        return Result<SpouseProfile>.Ok(new SpouseProfile(
             MergeWeights(fallback, own, spouse.Name),
             MergeIntros(fallback, own),
-            MergeChoreLines(fallback, own, spouse.Name));
+            MergeChoreLines(fallback, own, spouse.Name)));
+    }
+
+    private Result<Dictionary<string, SpouseProfileData>> Load()
+    {
+        try
+        {
+            return Result<Dictionary<string, SpouseProfileData>>.Ok(Game1.content.Load<Dictionary<string, SpouseProfileData>>(assetName));
+        }
+        catch (Exception exception)
+        {
+            return Result<Dictionary<string, SpouseProfileData>>.Fail($"could not load {assetName}: {exception}");
+        }
     }
 
     private Dictionary<ChoreId, double> MergeWeights(SpouseProfileData? fallback, SpouseProfileData? own, string spouse)

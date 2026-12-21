@@ -54,7 +54,7 @@ public sealed class ModEntry : Mod
             return;
         }
 
-        SpouseProfile profile = profiles.Resolve(context.Value.Spouse);
+        SpouseProfile profile = ProfileFor(context.Value.Spouse);
         Report(runner.RunDay(context.Value, profile), context.Value, profile);
     }
 
@@ -85,7 +85,7 @@ public sealed class ModEntry : Mod
 
         IReadOnlyList<CompletedChore> completed = runner.RunForced(context.Value, selection.Value);
         Monitor.Log($"{completed.Count} of {selection.Value.Count} chores done.", LogLevel.Info);
-        Report(completed, context.Value, profiles.Resolve(context.Value.Spouse));
+        Report(completed, context.Value, ProfileFor(context.Value.Spouse));
     }
 
     private static Result<IReadOnlyList<ChoreId>> ParseSelection(string[] args)
@@ -97,6 +97,19 @@ public sealed class ModEntry : Mod
             return Result<IReadOnlyList<ChoreId>>.Ok(new[] { id });
 
         return Result<IReadOnlyList<ChoreId>>.Fail($"Unknown chore '{args[0]}'.\n\n{RunCommandHelp}");
+    }
+
+    private SpouseProfile ProfileFor(NPC spouse)
+    {
+        if (profiles is null)
+            return SpouseProfile.Neutral;
+
+        Result<SpouseProfile> profile = profiles.Resolve(spouse);
+        if (profile.IsSuccess && profile.Value is not null)
+            return profile.Value;
+
+        Monitor.Log($"Using neutral preferences and default lines for {spouse.Name}: {profile.Error}.", LogLevel.Error);
+        return SpouseProfile.Neutral;
     }
 
     private void Report(IReadOnlyList<CompletedChore> completed, ChoreContext context, SpouseProfile profile)
