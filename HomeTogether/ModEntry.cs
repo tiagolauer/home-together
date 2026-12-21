@@ -39,6 +39,10 @@ public sealed class ModEntry : Mod
         spouseDialogue = new SpouseDialogue(ModManifest);
         helper.Events.Content.AssetRequested += spouseDialogue.OnAssetRequested;
         helper.Events.GameLoop.Saving += spouseDialogue.OnSaving;
+        helper.Events.GameLoop.DayEnding += spouseDialogue.OnDayEnding;
+        helper.Events.GameLoop.OneSecondUpdateTicked += spouseDialogue.OnOneSecondUpdateTicked;
+        helper.Events.GameLoop.ReturnedToTitle += spouseDialogue.OnReturnedToTitle;
+        helper.Events.Display.MenuChanged += spouseDialogue.OnMenuChanged;
         requestMenu = new ChoreRequestMenu(helper.Translation, Monitor, () => config, ProfileFor);
 
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
