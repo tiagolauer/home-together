@@ -18,7 +18,7 @@ public sealed class ChoreMessages
     private const int MaxListedChores = 3;
     private const int ListedWhenShortened = 2;
 
-    private static readonly Regex TokenPattern = new(@"\{\{\s*(\w+)\s*\}\}", RegexOptions.Compiled);
+    private static readonly Regex TokenPattern = new(@"\{\{\s*(?<name>\w+)\s*\}\}|\{(?<name>\w+)\}", RegexOptions.Compiled);
 
     private readonly ITranslationHelper translations;
 
@@ -55,7 +55,7 @@ public sealed class ChoreMessages
         profile.PickChoreLine(id, random) ?? translations.Get(DialoguePrefix + id).ToString();
 
     private static string FillTokens(string text, IReadOnlyDictionary<string, string> tokens) =>
-        TokenPattern.Replace(text, match => tokens.TryGetValue(match.Groups[1].Value, out string? value) ? value : match.Value);
+        TokenPattern.Replace(text, match => tokens.TryGetValue(match.Groups["name"].Value, out string? value) ? value : match.Value);
 
     private string JoinNaturally(IReadOnlyList<string> parts)
     {
