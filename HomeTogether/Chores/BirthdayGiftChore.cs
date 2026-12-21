@@ -12,6 +12,9 @@ public sealed class BirthdayGiftChore : IChore
 
     public ChoreResult TryPerform(ChoreContext context)
     {
+        if (!context.Farmer.IsMainPlayer)
+            return ChoreResult.Skipped("only the host's spouse brings birthday presents in multiplayer");
+
         string today = Game1.Date.TotalDays.ToString(CultureInfo.InvariantCulture);
         if (context.Farmer.modData.TryGetValue(GiftDayKey, out string? giftDay) && giftDay == today)
             return ChoreResult.Skipped("a birthday present was already brought today");

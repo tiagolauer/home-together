@@ -3,6 +3,7 @@ using HomeTogether.Requests;
 using HomeTogether.Spouses;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using StardewModdingAPI.Utilities;
 using StardewValley;
 using StardewValley.Menus;
 
@@ -16,13 +17,13 @@ public sealed class ModEntry : Mod
     private const string AskCommandName = "hometogether_ask";
     private const string AskCommandHelp = "Opens the 'ask your spouse for help tomorrow' question right now.\n\nUsage: hometogether_ask";
 
-    private readonly Queue<string> pendingHudMessages = new();
+    private readonly PerScreen<Queue<string>> pendingHudMessages = new(() => new Queue<string>());
+    private readonly PerScreen<NPC?> pendingAsk = new();
     private ModConfig config = new();
     private ChoreRunner? runner;
     private ChoreMessages? messages;
     private SpouseProfileResolver? profiles;
     private ChoreRequestMenu? requestMenu;
-    private NPC? pendingAsk;
 
     public override void Entry(IModHelper helper)
     {
@@ -41,6 +42,7 @@ public sealed class ModEntry : Mod
         helper.Events.GameLoop.UpdateTicked += OnUpdateTicked;
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
         helper.Events.Display.MenuChanged += OnMenuChanged;
+        helper.Events.Multiplayer.ModMessageReceived += OnModMessageReceived;
         helper.ConsoleCommands.Add(RunCommandName, RunCommandHelp, OnRunCommand);
         helper.ConsoleCommands.Add(AskCommandName, AskCommandHelp, OnAskCommand);
     }
@@ -57,19 +59,58 @@ public sealed class ModEntry : Mod
         if (runner is null || !Context.IsMainPlayer)
             return;
 
-        Result<ChoreContext> context = ChoreContextFactory.Create(config);
+        foreach (Farmer farmer in Game1.getOnlineFarmers())
+            RunDayFor(runner, farmer);
+    }
+
+    private void RunDayFor(ChoreRunner chores, Farmer farmer)
+    {
+        Result<ChoreContext> context = ChoreContextFactory.Create(config, farmer);
         if (!context.IsSuccess || context.Value is null)
         {
-            Monitor.Log($"No chores today: {context.Error}.", LogLevel.Trace);
+            Monitor.Log($"No chores today for {farmer.Name}: {context.Error}.", LogLevel.Trace);
             return;
         }
 
         SpouseProfile profile = ProfileFor(context.Value.Spouse);
-        ChoreId? requested = ChoreRequestStore.RequestedToday(context.Value.Farmer);
+        ChoreId? requested = ChoreRequestStore.RequestedToday(farmer);
         if (requested is not null)
             Monitor.Log($"{context.Value.Spouse.Name} starts with the requested chore {requested}.", LogLevel.Trace);
 
-        Report(runner.RunDay(context.Value, profile, requested), context.Value, profile);
+        IReadOnlyList<CompletedChore> completed = chores.RunDay(context.Value, profile, requested);
+        if (farmer.IsMainPlayer)
+            Report(completed, context.Value.Spouse, profile, context.Value.Random);
+        else
+            SendReport(completed, farmer);
+    }
+
+    private void SendReport(IReadOnlyList<CompletedChore> completed, Farmer farmhand)
+    {
+        if (completed.Count == 0)
+            return;
+
+        ChoreReportMessage message = new()
+        {
+            Chores = completed.Select(chore => new ReportedChore { Id = chore.Id, Tokens = new Dictionary<string, string>(chore.Result.Tokens) }).ToList()
+        };
+
+        Helper.Multiplayer.SendMessage(message, ChoreReportMessage.Type, new[] { ModManifest.UniqueID }, new[] { farmhand.UniqueMultiplayerID });
+    }
+
+    private void OnModMessageReceived(object? sender, ModMessageReceivedEventArgs e)
+    {
+        if (e.FromModID != ModManifest.UniqueID || e.Type != ChoreReportMessage.Type)
+            return;
+
+        NPC? spouse = Game1.player.getSpouse();
+        if (spouse is null)
+            return;
+
+        List<CompletedChore> completed = e.ReadAs<ChoreReportMessage>().Chores
+            .Select(chore => new CompletedChore(chore.Id, ChoreResult.Done("reported by the host", chore.Tokens)))
+            .ToList();
+
+        Report(completed, spouse, ProfileFor(spouse), Game1.random);
     }
 
     private void OnRunCommand(string command, string[] args)
@@ -90,7 +131,7 @@ public sealed class ModEntry : Mod
             return;
         }
 
-        Result<ChoreContext> context = ChoreContextFactory.Create(config);
+        Result<ChoreContext> context = ChoreContextFactory.Create(config, Game1.player);
         if (!context.IsSuccess || context.Value is null)
         {
             Monitor.Log($"Can't run chores: {context.Error}.", LogLevel.Info);
@@ -99,7 +140,7 @@ public sealed class ModEntry : Mod
 
         IReadOnlyList<CompletedChore> completed = runner.RunForced(context.Value, selection.Value);
         Monitor.Log($"{completed.Count} of {selection.Value.Count} chores done.", LogLevel.Info);
-        Report(completed, context.Value, ProfileFor(context.Value.Spouse));
+        Report(completed, context.Value.Spouse, ProfileFor(context.Value.Spouse), context.Value.Random);
     }
 
     private static Result<IReadOnlyList<ChoreId>> ParseSelection(string[] args)
@@ -126,25 +167,24 @@ public sealed class ModEntry : Mod
         return SpouseProfile.Neutral;
     }
 
-    private void Report(IReadOnlyList<CompletedChore> completed, ChoreContext context, SpouseProfile profile)
+    private void Report(IReadOnlyList<CompletedChore> completed, NPC spouse, SpouseProfile profile, Random random)
     {
         if (messages is null || completed.Count == 0)
             return;
 
-        NPC spouse = context.Spouse;
         if (config.SpouseDialogue)
-            spouse.CurrentDialogue.Push(new Dialogue(spouse, null, messages.DialogueFor(completed, profile, context.Random)));
+            spouse.CurrentDialogue.Push(new Dialogue(spouse, null, messages.DialogueFor(completed, profile, random)));
 
         if (!config.ShowHudMessages)
             return;
 
         foreach (CompletedChore chore in completed)
-            pendingHudMessages.Enqueue(messages.HudFor(chore, spouse));
+            pendingHudMessages.Value.Enqueue(messages.HudFor(chore, spouse));
     }
 
     private void OnMenuChanged(object? sender, MenuChangedEventArgs e)
     {
-        if (!config.AllowRequests || !Context.IsMainPlayer || Game1.eventUp || e.NewMenu is not null)
+        if (!config.AllowRequests || !Context.IsWorldReady || Game1.eventUp || e.NewMenu is not null)
             return;
 
         if (e.OldMenu is not DialogueBox { characterDialogue.speaker: NPC speaker })
@@ -157,16 +197,16 @@ public sealed class ModEntry : Mod
         if (Game1.player.getFriendshipHeartLevelForNPC(spouse.Name) < config.MinHearts)
             return;
 
-        pendingAsk = spouse;
+        pendingAsk.Value = spouse;
     }
 
     private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
     {
-        if (pendingAsk is null || requestMenu is null || !Context.IsPlayerFree || Game1.eventUp)
+        if (pendingAsk.Value is null || requestMenu is null || !Context.IsPlayerFree || Game1.eventUp)
             return;
 
-        NPC spouse = pendingAsk;
-        pendingAsk = null;
+        NPC spouse = pendingAsk.Value;
+        pendingAsk.Value = null;
         requestMenu.Open(spouse);
     }
 
@@ -175,10 +215,10 @@ public sealed class ModEntry : Mod
         if (requestMenu is null)
             return;
 
-        NPC? spouse = Context.IsWorldReady && Context.IsMainPlayer ? Game1.player.getSpouse() : null;
+        NPC? spouse = Context.IsWorldReady ? Game1.player.getSpouse() : null;
         if (spouse is null)
         {
-            Monitor.Log("Load a save as the host, married to an NPC, first.", LogLevel.Info);
+            Monitor.Log("Load a save where your player is married to an NPC first.", LogLevel.Info);
             return;
         }
 
@@ -187,16 +227,16 @@ public sealed class ModEntry : Mod
 
     private void OnOneSecondUpdateTicked(object? sender, OneSecondUpdateTickedEventArgs e)
     {
-        if (pendingHudMessages.Count == 0 || !Context.IsPlayerFree)
+        if (pendingHudMessages.Value.Count == 0 || !Context.IsPlayerFree)
             return;
 
-        Game1.addHUDMessage(new HUDMessage(pendingHudMessages.Dequeue(), HUDMessage.newQuest_type));
+        Game1.addHUDMessage(new HUDMessage(pendingHudMessages.Value.Dequeue(), HUDMessage.newQuest_type));
     }
 
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
     {
-        pendingHudMessages.Clear();
-        pendingAsk = null;
+        pendingHudMessages.Value.Clear();
+        pendingAsk.Value = null;
     }
 
     private void ResetConfig()
