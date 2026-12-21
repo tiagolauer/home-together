@@ -34,7 +34,7 @@ A preference multiplies the chance you set: `chance = DailyChance × weight`, ca
 
 ## Asking for help
 
-After the first conversation of the day with your spouse, a question appears: *"Ask them to help with something tomorrow?"*, with the chores you have turned on. Your spouse says yes or no. More hearts make a yes more likely, a gift that day helps, and a spouse who dislikes that chore (weight below 1) is more likely to refuse. If they agree, that chore is done first the next morning, ignoring its daily chance. It still counts towards `MaxChoresPerDay`.
+After the first conversation of the day with your spouse, a question appears: *"Ask them to help with something tomorrow?"*, with the chores you have turned on. Your spouse says yes or no. More hearts make a yes more likely, a gift that day helps, and a spouse who dislikes that chore (weight below 1) is more likely to refuse. If they agree, that chore is done first the next morning, ignoring its daily chance. It still counts towards `MaxChoresPerDay`. If your spouse isn't home that morning, the request waits for the next day.
 
 The answer for a given chore is fixed for the day, so reloading doesn't change it. Turn the question off with `AllowRequests`.
 
