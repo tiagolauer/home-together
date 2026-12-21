@@ -1,7 +1,7 @@
 {
   "Name": "Home Together",
   "Author": "Alaska",
-  "Version": "2.1.2",
+  "Version": "2.1.3",
   "Description": "Your spouse helps around the farm with configurable daily chores.",
   "UniqueID": "Alaska.HomeTogether",
   "EntryDll": "HomeTogether.dll",

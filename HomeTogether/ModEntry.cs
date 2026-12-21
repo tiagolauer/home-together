@@ -25,6 +25,7 @@ public sealed class ModEntry : Mod
     private ChoreMessages? messages;
     private SpouseProfileResolver? profiles;
     private ChoreRequestMenu? requestMenu;
+    private SpouseDialogue? spouseDialogue;
 
     public override void Entry(IModHelper helper)
     {
@@ -35,6 +36,9 @@ public sealed class ModEntry : Mod
         SpouseProfileAsset profileAsset = new(helper, Monitor, ModManifest);
         profiles = new SpouseProfileResolver(profileAsset.Name, Monitor);
         helper.Events.Content.AssetRequested += profileAsset.OnAssetRequested;
+        spouseDialogue = new SpouseDialogue(ModManifest);
+        helper.Events.Content.AssetRequested += spouseDialogue.OnAssetRequested;
+        helper.Events.GameLoop.Saving += spouseDialogue.OnSaving;
         requestMenu = new ChoreRequestMenu(helper.Translation, Monitor, () => config, ProfileFor);
 
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
@@ -66,15 +70,16 @@ public sealed class ModEntry : Mod
 
     private void RunDayFor(ChoreRunner chores, Farmer farmer)
     {
+        ChoreId? requested = ChoreRequestStore.RequestedToday(farmer);
         Result<ChoreContext> context = ChoreContextFactory.Create(config, farmer);
         if (!context.IsSuccess || context.Value is null)
         {
             Monitor.Log($"No chores today for {farmer.Name}: {context.Error}.", LogLevel.Trace);
+            CarryOverRequest(farmer, requested);
             return;
         }
 
         SpouseProfile profile = ProfileFor(context.Value.Spouse);
-        ChoreId? requested = ChoreRequestStore.RequestedToday(farmer);
         if (requested is not null)
             Monitor.Log($"{context.Value.Spouse.Name} starts with the requested chore {requested}.", LogLevel.Trace);
 
@@ -83,6 +88,15 @@ public sealed class ModEntry : Mod
             Report(completed, context.Value.Spouse, profile, context.Value.Random);
         else
             SendReport(completed, farmer);
+    }
+
+    private void CarryOverRequest(Farmer farmer, ChoreId? requested)
+    {
+        if (requested is null)
+            return;
+
+        ChoreRequestStore.SaveForTomorrow(farmer, requested.Value);
+        Monitor.Log($"Kept {farmer.Name}'s request for {requested} until tomorrow.", LogLevel.Trace);
     }
 
     private void SendReport(IReadOnlyList<CompletedChore> completed, Farmer farmhand)
@@ -178,11 +192,11 @@ public sealed class ModEntry : Mod
 
     private void Report(IReadOnlyList<CompletedChore> completed, NPC spouse, SpouseProfile profile, Random random)
     {
-        if (messages is null || completed.Count == 0)
+        if (messages is null || spouseDialogue is null || completed.Count == 0)
             return;
 
         if (config.SpouseDialogue)
-            spouse.CurrentDialogue.Push(new Dialogue(spouse, null, messages.DialogueFor(completed, profile, random)));
+            spouseDialogue.SayFirst(Game1.player, spouse, messages.DialogueFor(completed, profile, random));
 
         if (!config.ShowHudMessages)
             return;
