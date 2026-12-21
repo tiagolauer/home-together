@@ -19,6 +19,7 @@ It prepares a save for testing (marriage at 14 hearts, coop, barn, slime hutch, 
 | `htdev_away` / `htdev_home` | Moves the spouse to town or back home |
 | `htdev_say` | Shows the spouse's queued line on screen |
 | `htdev_talk` | Walks to the spouse and talks |
+| `htdev_request <chore>` | Stores a request for that chore tomorrow, as if the spouse had accepted |
 | `htdev_report` | Prints the current state |
 
 For a real-day test, set every `DailyChance` to `1`, turn on the chores that are off by default (`CollectAnimalProducts`, `ClearDebris`, `RefillCrabPots`) and set `MaxChoresPerDay` to `11` in Home Together's config first.

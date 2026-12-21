@@ -1,8 +1,10 @@
 using HomeTogether.Integrations;
+using HomeTogether.Requests;
 using HomeTogether.Spouses;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Menus;
 
 namespace HomeTogether;
 
@@ -11,12 +13,16 @@ public sealed class ModEntry : Mod
     private const string RunCommandName = "hometogether_run";
     private const string RunCommandHelp = "Runs chores right now, ignoring chances and the daily limit.\n\nUsage: hometogether_run [all|<chore>]\nChores: WaterCrops, FeedAnimals, PetAnimals, FillPetBowl, WaterSlimes, RepairFences, MakeBreakfast, BirthdayGift, CollectAnimalProducts, ClearDebris, RefillCrabPots";
     private const string AllChoresArgument = "all";
+    private const string AskCommandName = "hometogether_ask";
+    private const string AskCommandHelp = "Opens the 'ask your spouse for help tomorrow' question right now.\n\nUsage: hometogether_ask";
 
     private readonly Queue<string> pendingHudMessages = new();
     private ModConfig config = new();
     private ChoreRunner? runner;
     private ChoreMessages? messages;
     private SpouseProfileResolver? profiles;
+    private ChoreRequestMenu? requestMenu;
+    private NPC? pendingAsk;
 
     public override void Entry(IModHelper helper)
     {
@@ -27,12 +33,16 @@ public sealed class ModEntry : Mod
         SpouseProfileAsset profileAsset = new(helper, Monitor, ModManifest);
         profiles = new SpouseProfileResolver(profileAsset.Name, Monitor);
         helper.Events.Content.AssetRequested += profileAsset.OnAssetRequested;
+        requestMenu = new ChoreRequestMenu(helper.Translation, Monitor, () => config, ProfileFor);
 
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.DayStarted += OnDayStarted;
         helper.Events.GameLoop.OneSecondUpdateTicked += OnOneSecondUpdateTicked;
+        helper.Events.GameLoop.UpdateTicked += OnUpdateTicked;
         helper.Events.GameLoop.ReturnedToTitle += OnReturnedToTitle;
+        helper.Events.Display.MenuChanged += OnMenuChanged;
         helper.ConsoleCommands.Add(RunCommandName, RunCommandHelp, OnRunCommand);
+        helper.ConsoleCommands.Add(AskCommandName, AskCommandHelp, OnAskCommand);
     }
 
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
@@ -55,7 +65,11 @@ public sealed class ModEntry : Mod
         }
 
         SpouseProfile profile = ProfileFor(context.Value.Spouse);
-        Report(runner.RunDay(context.Value, profile), context.Value, profile);
+        ChoreId? requested = ChoreRequestStore.RequestedToday(context.Value.Farmer);
+        if (requested is not null)
+            Monitor.Log($"{context.Value.Spouse.Name} starts with the requested chore {requested}.", LogLevel.Trace);
+
+        Report(runner.RunDay(context.Value, profile, requested), context.Value, profile);
     }
 
     private void OnRunCommand(string command, string[] args)
@@ -128,6 +142,49 @@ public sealed class ModEntry : Mod
             pendingHudMessages.Enqueue(messages.HudFor(chore, spouse));
     }
 
+    private void OnMenuChanged(object? sender, MenuChangedEventArgs e)
+    {
+        if (!config.AllowRequests || !Context.IsMainPlayer || e.NewMenu is not null)
+            return;
+
+        if (e.OldMenu is not DialogueBox { characterDialogue.speaker: NPC speaker })
+            return;
+
+        NPC? spouse = Game1.player.getSpouse();
+        if (spouse is null || speaker != spouse || ChoreRequestStore.AskedToday(Game1.player))
+            return;
+
+        if (Game1.player.getFriendshipHeartLevelForNPC(spouse.Name) < config.MinHearts)
+            return;
+
+        pendingAsk = spouse;
+    }
+
+    private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
+    {
+        if (pendingAsk is null || requestMenu is null || !Context.IsPlayerFree || Game1.eventUp)
+            return;
+
+        NPC spouse = pendingAsk;
+        pendingAsk = null;
+        requestMenu.Open(spouse);
+    }
+
+    private void OnAskCommand(string command, string[] args)
+    {
+        if (requestMenu is null)
+            return;
+
+        NPC? spouse = Context.IsWorldReady && Context.IsMainPlayer ? Game1.player.getSpouse() : null;
+        if (spouse is null)
+        {
+            Monitor.Log("Load a save as the host, married to an NPC, first.", LogLevel.Info);
+            return;
+        }
+
+        requestMenu.Open(spouse);
+    }
+
     private void OnOneSecondUpdateTicked(object? sender, OneSecondUpdateTickedEventArgs e)
     {
         if (pendingHudMessages.Count == 0 || !Context.IsPlayerFree)
@@ -139,6 +196,7 @@ public sealed class ModEntry : Mod
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
     {
         pendingHudMessages.Clear();
+        pendingAsk = null;
     }
 
     private void ResetConfig()

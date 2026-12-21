@@ -32,6 +32,12 @@ Each vanilla spouse has their own way of helping. Leah waters the crops more oft
 
 A preference multiplies the chance you set: `chance = DailyChance × weight`, capped at 100%. A weight of `1` changes nothing and `0` means that spouse never does the chore. Turn `SpousePreferences` off to use only your chances.
 
+## Asking for help
+
+After the first conversation of the day with your spouse, a question appears: *"Ask them to help with something tomorrow?"*, with the chores you have turned on. Your spouse says yes or no. More hearts make a yes more likely, a gift that day helps, and a spouse who dislikes that chore (weight below 1) is more likely to refuse. If they agree, that chore is done first the next morning, ignoring its daily chance. It still counts towards `MaxChoresPerDay`.
+
+The answer for a given chore is fixed for the day, so reloading doesn't change it. Turn the question off with `AllowRequests`.
+
 ## Configuration
 
 Edit `config.json` (created on first launch), or use [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) if you have it installed.
@@ -42,6 +48,7 @@ Edit `config.json` (created on first launch), or use [Generic Mod Config Menu](h
 | `MaxChoresPerDay` | 3 | Chores done per day, at most |
 | `SpouseDialogue` | true | Your spouse tells you what they did the first time you talk that day |
 | `SpousePreferences` | true | Each spouse leans toward some chores and away from others |
+| `AllowRequests` | true | After talking to your spouse, ask them to do one chore the next morning |
 | `ShowHudMessages` | false | Also show a corner message for each chore |
 | `BirthdayGiftFriendship` | 80 | Friendship points the birthday villager gains |
 | `DebrisPerDay` | 10 | Weeds, stones and twigs cleared per day, at most |
@@ -81,6 +88,7 @@ Spouse preferences and lines live in the asset `Mods/Alaska.HomeTogether/Spouses
 - `Chores`: chore name to one or more short past-tense phrases that fit inside the intro. `MakeBreakfast` can use `{dish}` and `BirthdayGift` can use `{npc}`.
 - Use single braces (`{chores}`): Content Patcher reads `{{...}}` as its own tokens and rejects the patch.
 - Chore names: `WaterCrops`, `FeedAnimals`, `PetAnimals`, `FillPetBowl`, `WaterSlimes`, `RepairFences`, `MakeBreakfast`, `BirthdayGift`, `CollectAnimalProducts`, `ClearDebris`, `RefillCrabPots`. `CollectAnimalProducts`, `ClearDebris` and `RefillCrabPots` can use `{count}`.
+- `Accept` and `Refuse`: whole lines your spouse says when you ask for help and they agree or refuse.
 - Conditions such as hearts, season or weather go in Content Patcher's `When`.
 - Mistakes (an unknown chore, a negative weight) show as a warning in the SMAPI log, and the default is used instead.
 
@@ -89,6 +97,8 @@ The asset is read once each morning, so conditional edits take effect the next d
 ## Console command
 
 `hometogether_run [all|<chore>]` runs chores right away, ignoring chances and the daily limit. Useful for testing your setup.
+
+`hometogether_ask` opens the ask-for-help question right away, without talking to your spouse.
 
 ## Compatibility
 

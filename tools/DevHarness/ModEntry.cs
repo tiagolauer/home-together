@@ -15,6 +15,8 @@ public sealed class ModEntry : Mod
     private const string StartSleepMethod = "startSleep";
     private const int SleepDelayMs = 1500;
     private const int TalkDelayMs = 1500;
+    private const string RequestedChoreKey = "Alaska.HomeTogether/RequestedChore";
+    private const string RequestedForDayKey = "Alaska.HomeTogether/RequestedForDay";
     private static readonly Vector2 AwayTile = new(30, 60);
 
     private FarmSnapshot? before;
@@ -41,7 +43,8 @@ public sealed class ModEntry : Mod
             ["htdev_away"] = OnAway,
             ["htdev_home"] = OnHome,
             ["htdev_talk"] = OnTalk,
-            ["htdev_say"] = OnSay
+            ["htdev_say"] = OnSay,
+            ["htdev_request"] = OnRequest
         };
 
         foreach ((string name, Action<string, string[]> handler) in handlers)
@@ -161,6 +164,19 @@ public sealed class ModEntry : Mod
         }
 
         Game1.DrawDialogue(spouse.CurrentDialogue.Peek());
+    }
+
+    private void OnRequest(string command, string[] args)
+    {
+        if (!Context.IsWorldReady || args.Length == 0)
+        {
+            Monitor.Log("Usage: htdev_request <chore>", LogLevel.Info);
+            return;
+        }
+
+        Game1.player.modData[RequestedChoreKey] = args[0];
+        Game1.player.modData[RequestedForDayKey] = (Game1.Date.TotalDays + 1).ToString();
+        Monitor.Log($"Stored a request for {args[0]} tomorrow. Run htdev_newday next.", LogLevel.Info);
     }
 
     private void OnTalk(string command, string[] args)

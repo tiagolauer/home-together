@@ -27,8 +27,10 @@ public sealed class SpouseProfileResolver
 
         return Result<SpouseProfile>.Ok(new SpouseProfile(
             MergeWeights(fallback, own, spouse.Name),
-            MergeIntros(fallback, own),
-            MergeChoreLines(fallback, own, spouse.Name)));
+            MergeLines(fallback?.Intro, own?.Intro),
+            MergeChoreLines(fallback, own, spouse.Name),
+            MergeLines(fallback?.Accept, own?.Accept),
+            MergeLines(fallback?.Refuse, own?.Refuse)));
     }
 
     private Result<Dictionary<string, SpouseProfileData>> Load()
@@ -72,10 +74,10 @@ public sealed class SpouseProfileResolver
         return weights;
     }
 
-    private static List<string> MergeIntros(SpouseProfileData? fallback, SpouseProfileData? own)
+    private static List<string> MergeLines(IEnumerable<string>? fallback, IEnumerable<string>? own)
     {
-        List<string> ownIntros = Clean(own?.Intro);
-        return ownIntros.Count > 0 ? ownIntros : Clean(fallback?.Intro);
+        List<string> ownLines = Clean(own);
+        return ownLines.Count > 0 ? ownLines : Clean(fallback);
     }
 
     private Dictionary<ChoreId, IReadOnlyList<string>> MergeChoreLines(SpouseProfileData? fallback, SpouseProfileData? own, string spouse)

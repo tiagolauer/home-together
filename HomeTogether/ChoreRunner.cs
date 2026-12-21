@@ -17,11 +17,19 @@ public sealed class ChoreRunner
         this.monitor = monitor;
     }
 
-    public IReadOnlyList<CompletedChore> RunDay(ChoreContext context, SpouseProfile profile)
+    public IReadOnlyList<CompletedChore> RunDay(ChoreContext context, SpouseProfile profile, ChoreId? requested)
     {
         List<CompletedChore> completed = new();
 
-        foreach (IChore chore in Shuffle(chores, context.Random))
+        IChore? requestedChore = chores.FirstOrDefault(chore => chore.Id == requested);
+        if (requestedChore is not null)
+        {
+            ChoreResult result = Execute(requestedChore, context);
+            if (result.Outcome == ChoreOutcome.Done)
+                completed.Add(new CompletedChore(requestedChore.Id, result));
+        }
+
+        foreach (IChore chore in Shuffle(chores.Where(chore => chore != requestedChore).ToList(), context.Random))
         {
             if (completed.Count >= context.Config.MaxChoresPerDay)
                 break;

@@ -10,6 +10,8 @@ public sealed class ModConfig
 
     public bool SpousePreferences { get; set; } = true;
 
+    public bool AllowRequests { get; set; } = true;
+
     public bool ShowHudMessages { get; set; }
 
     public int BirthdayGiftFriendship { get; set; } = 80;

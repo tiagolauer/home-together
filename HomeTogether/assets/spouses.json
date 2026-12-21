@@ -38,7 +38,13 @@
       "RefillCrabPots": [
         "dialogue.RefillCrabPots"
       ]
-    }
+    },
+    "Accept": [
+      "request.accept"
+    ],
+    "Refuse": [
+      "request.refuse"
+    ]
   },
   "Abigail": {
     "ChoreWeights": {
@@ -54,7 +60,13 @@
       "WaterSlimes": [
         "spouse.Abigail.chore.WaterSlimes"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Abigail.accept"
+    ],
+    "Refuse": [
+      "spouse.Abigail.refuse"
+    ]
   },
   "Alex": {
     "ChoreWeights": {
@@ -71,7 +83,13 @@
       "FeedAnimals": [
         "spouse.Alex.chore.FeedAnimals"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Alex.accept"
+    ],
+    "Refuse": [
+      "spouse.Alex.refuse"
+    ]
   },
   "Elliott": {
     "ChoreWeights": {
@@ -88,7 +106,13 @@
       "WaterCrops": [
         "spouse.Elliott.chore.WaterCrops"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Elliott.accept"
+    ],
+    "Refuse": [
+      "spouse.Elliott.refuse"
+    ]
   },
   "Emily": {
     "ChoreWeights": {
@@ -104,7 +128,13 @@
       "PetAnimals": [
         "spouse.Emily.chore.PetAnimals"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Emily.accept"
+    ],
+    "Refuse": [
+      "spouse.Emily.refuse"
+    ]
   },
   "Haley": {
     "ChoreWeights": {
@@ -117,7 +147,13 @@
       "spouse.Haley.intro.1",
       "spouse.Haley.intro.2"
     ],
-    "Chores": {}
+    "Chores": {},
+    "Accept": [
+      "spouse.Haley.accept"
+    ],
+    "Refuse": [
+      "spouse.Haley.refuse"
+    ]
   },
   "Harvey": {
     "ChoreWeights": {
@@ -133,7 +169,13 @@
       "MakeBreakfast": [
         "spouse.Harvey.chore.MakeBreakfast"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Harvey.accept"
+    ],
+    "Refuse": [
+      "spouse.Harvey.refuse"
+    ]
   },
   "Leah": {
     "ChoreWeights": {
@@ -152,7 +194,13 @@
       "RepairFences": [
         "spouse.Leah.chore.RepairFences"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Leah.accept"
+    ],
+    "Refuse": [
+      "spouse.Leah.refuse"
+    ]
   },
   "Maru": {
     "ChoreWeights": {
@@ -168,7 +216,13 @@
       "RepairFences": [
         "spouse.Maru.chore.RepairFences"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Maru.accept"
+    ],
+    "Refuse": [
+      "spouse.Maru.refuse"
+    ]
   },
   "Penny": {
     "ChoreWeights": {
@@ -184,7 +238,13 @@
       "BirthdayGift": [
         "spouse.Penny.chore.BirthdayGift"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Penny.accept"
+    ],
+    "Refuse": [
+      "spouse.Penny.refuse"
+    ]
   },
   "Sam": {
     "ChoreWeights": {
@@ -196,7 +256,13 @@
       "spouse.Sam.intro.1",
       "spouse.Sam.intro.2"
     ],
-    "Chores": {}
+    "Chores": {},
+    "Accept": [
+      "spouse.Sam.accept"
+    ],
+    "Refuse": [
+      "spouse.Sam.refuse"
+    ]
   },
   "Sebastian": {
     "ChoreWeights": {
@@ -212,7 +278,13 @@
       "WaterSlimes": [
         "spouse.Sebastian.chore.WaterSlimes"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Sebastian.accept"
+    ],
+    "Refuse": [
+      "spouse.Sebastian.refuse"
+    ]
   },
   "Shane": {
     "ChoreWeights": {
@@ -232,7 +304,13 @@
       "PetAnimals": [
         "spouse.Shane.chore.PetAnimals"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Shane.accept"
+    ],
+    "Refuse": [
+      "spouse.Shane.refuse"
+    ]
   },
   "Krobus": {
     "ChoreWeights": {
@@ -248,6 +326,12 @@
       "WaterSlimes": [
         "spouse.Krobus.chore.WaterSlimes"
       ]
-    }
+    },
+    "Accept": [
+      "spouse.Krobus.accept"
+    ],
+    "Refuse": [
+      "spouse.Krobus.refuse"
+    ]
   }
 }
