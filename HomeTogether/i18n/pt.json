@@ -112,7 +112,7 @@
   "config.hud-messages.tooltip": "Também mostra uma mensagem no canto da tela para cada tarefa.",
   "config.spouse-preferences": "Preferências do cônjuge",
   "config.spouse-preferences.tooltip": "Cada cônjuge tem mais vontade de fazer algumas tarefas e menos de outras. Desligue para usar só as chances abaixo.",
-  "config.birthday-friendship": "Amizade do presente de aniversário",
+  "config.birthday-friendship": "Amizade no aniversário",
   "config.birthday-friendship.tooltip": "Pontos de amizade que o aldeão ganha quando o cônjuge leva o presente.",
   "config.chore.WaterCrops": "Regar as plantações",
   "config.chore.FeedAnimals": "Dar comida aos animais",

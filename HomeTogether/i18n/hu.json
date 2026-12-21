@@ -112,7 +112,7 @@
   "config.hud-messages.tooltip": "Minden házimunkánál üzenet is megjelenik a képernyő sarkában.",
   "config.spouse-preferences": "Házastárs preferenciái",
   "config.spouse-preferences.tooltip": "Minden házastárs bizonyos házimunkákat szívesebben végez, másokat kevésbé. Kikapcsolva csak az alábbi esélyek számítanak.",
-  "config.birthday-friendship": "Születésnapi ajándék barátságpontjai",
+  "config.birthday-friendship": "Születésnapi barátság",
   "config.birthday-friendship.tooltip": "A falusi által kapott barátságpontok, amikor a házastársad születésnapi ajándékot visz neki.",
   "config.chore.WaterCrops": "Növények öntözése",
   "config.chore.FeedAnimals": "Állatok etetése",
