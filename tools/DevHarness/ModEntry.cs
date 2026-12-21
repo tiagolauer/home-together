@@ -157,13 +157,13 @@ public sealed class ModEntry : Mod
     private void OnSay(string command, string[] args)
     {
         NPC? spouse = Context.IsWorldReady ? Game1.player.getSpouse() : null;
-        if (spouse is null || spouse.CurrentDialogue.Count == 0)
+        if (spouse?.currentLocation is null || (spouse.CurrentDialogue.Count == 0 && spouse.currentMarriageDialogue.Count == 0))
         {
             Monitor.Log("The spouse has nothing queued to say.", LogLevel.Info);
             return;
         }
 
-        Game1.drawDialogue(spouse);
+        spouse.checkAction(Game1.player, spouse.currentLocation);
     }
 
     private void OnRequest(string command, string[] args)

@@ -28,6 +28,7 @@ public sealed record FarmSnapshot(
 {
     private const string GreenhouseName = "Greenhouse";
     private const string HayQualifiedId = "(O)178";
+    private const string None = "none";
 
     public static FarmSnapshot Take(string birthdayNpc)
     {
@@ -54,8 +55,19 @@ public sealed record FarmSnapshot(
             FarmDebris: farm.objects.Values.Count(item => item.IsWeeds() || item.IsTwig() || item.QualifiedItemId == "(O)343" || item.QualifiedItemId == "(O)450"),
             UnbaitedCrabPots: farm.objects.Values.OfType<CrabPot>().Count(pot => pot.bait.Value is null && pot.heldObject.Value is null),
             BaitInChests: farm.objects.Values.OfType<Chest>().Sum(chest => chest.Items.OfType<Item>().Where(item => item.Category == SObject.baitCategory).Sum(item => item.Stack)),
-            SpouseLocation: spouse?.currentLocation?.Name ?? "none",
-            SpouseTopDialogue: spouse is not null && spouse.CurrentDialogue.Count > 0 ? spouse.CurrentDialogue.Peek().getCurrentDialogue() : "none");
+            SpouseLocation: spouse?.currentLocation?.Name ?? None,
+            SpouseTopDialogue: FirstLineOf(spouse));
+    }
+
+    private static string FirstLineOf(NPC? spouse)
+    {
+        if (spouse is null)
+            return None;
+
+        if (spouse.CurrentDialogue.Count > 0)
+            return spouse.CurrentDialogue.Peek().getCurrentDialogue();
+
+        return spouse.currentMarriageDialogue.Count > 0 ? spouse.currentMarriageDialogue[0].GetDialogue(spouse).getCurrentDialogue() : None;
     }
 
     private static IEnumerable<GameLocation> CropLocations(Farm farm, FarmHouse home)
