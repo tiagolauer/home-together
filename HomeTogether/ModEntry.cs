@@ -144,7 +144,7 @@ public sealed class ModEntry : Mod
 
     private void OnMenuChanged(object? sender, MenuChangedEventArgs e)
     {
-        if (!config.AllowRequests || !Context.IsMainPlayer || e.NewMenu is not null)
+        if (!config.AllowRequests || !Context.IsMainPlayer || Game1.eventUp || e.NewMenu is not null)
             return;
 
         if (e.OldMenu is not DialogueBox { characterDialogue.speaker: NPC speaker })
