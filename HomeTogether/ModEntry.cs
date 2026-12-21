@@ -1,3 +1,4 @@
+using HomeTogether.Chores;
 using HomeTogether.Integrations;
 using HomeTogether.Requests;
 using HomeTogether.Spouses;
@@ -99,7 +100,7 @@ public sealed class ModEntry : Mod
 
     private void OnModMessageReceived(object? sender, ModMessageReceivedEventArgs e)
     {
-        if (e.FromModID != ModManifest.UniqueID || e.Type != ChoreReportMessage.Type)
+        if (e.FromModID != ModManifest.UniqueID || e.Type != ChoreReportMessage.Type || e.FromPlayerID != Game1.MasterPlayer.UniqueMultiplayerID)
             return;
 
         NPC? spouse = Game1.player.getSpouse();
@@ -107,7 +108,7 @@ public sealed class ModEntry : Mod
             return;
 
         List<CompletedChore> completed = e.ReadAs<ChoreReportMessage>().Chores
-            .Select(chore => new CompletedChore(chore.Id, ChoreResult.Done("reported by the host", chore.Tokens)))
+            .Select(chore => new CompletedChore(chore.Id, ChoreResult.Done("reported by the host", LocalizeTokens(chore.Tokens))))
             .ToList();
 
         Report(completed, spouse, ProfileFor(spouse), Game1.random);
@@ -165,6 +166,14 @@ public sealed class ModEntry : Mod
 
         Monitor.Log($"Using neutral preferences and default lines for {spouse.Name}: {profile.Error}.", LogLevel.Error);
         return SpouseProfile.Neutral;
+    }
+
+    private static Dictionary<string, string> LocalizeTokens(Dictionary<string, string> tokens)
+    {
+        if (tokens.TryGetValue(MakeBreakfastChore.DishItemIdToken, out string? itemId))
+            tokens[MakeBreakfastChore.DishToken] = ItemRegistry.GetDataOrErrorItem(itemId).DisplayName;
+
+        return tokens;
     }
 
     private void Report(IReadOnlyList<CompletedChore> completed, NPC spouse, SpouseProfile profile, Random random)

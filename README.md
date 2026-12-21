@@ -104,7 +104,7 @@ The asset is read once each morning, so conditional edits take effect the next d
 
 - Stardew Valley 1.6+ and SMAPI 4.0+.
 - No Harmony patches.
-- Multiplayer: every online player married to an NPC gets help from their own spouse. The host runs the chores and each player sees their spouse's line and corner messages in their own language, so every player needs the mod. Farm-wide chores (watering, animals, fences...) are shared: whichever spouse gets there first does them. Birthday presents are only brought by the host's spouse, because friendship belongs to each player's own game. Each player asks their own spouse for help and uses their own settings for the question. Split-screen has not been tested.
+- Multiplayer: every online player married to an NPC gets help from their own spouse. The host runs the chores and each player sees their spouse's line and corner messages in their own language, so every player needs the mod. Farm-wide chores (watering, animals, fences...) are shared: whichever spouse gets there first does them. Birthday presents are only brought by the host's spouse, because friendship belongs to each player's own game. Each player asks their own spouse for help. The question follows each player's own settings, but the host's settings (such as `MinHearts` and `MaxChoresPerDay`) decide which chores actually run. Split-screen has not been tested.
 - Generic Mod Config Menu is optional.
 
 ## Build
