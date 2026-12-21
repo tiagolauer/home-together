@@ -51,7 +51,7 @@ public sealed record FarmSnapshot(
             BirthdayNpcPoints: player.friendshipData.TryGetValue(birthdayNpc, out Friendship friendship) ? friendship.Points : -1,
             UncollectedProducts: indoors.OfType<AnimalHouse>().Sum(house => house.objects.Values.Count(item => item.IsSpawnedObject) + house.animals.Values.Count(animal => !string.IsNullOrEmpty(animal.currentProduce.Value) && animal.GetHarvestType() == StardewValley.GameData.FarmAnimals.FarmAnimalHarvestType.HarvestWithTool)),
             ProductsInAnimalChests: indoors.OfType<AnimalHouse>().SelectMany(house => house.objects.Values.OfType<Chest>()).Sum(chest => chest.Items.OfType<Item>().Sum(item => item.Stack)),
-            FarmDebris: farm.objects.Values.Count(item => item.IsWeeds() || item.IsBreakableStone() || item.IsTwig()),
+            FarmDebris: farm.objects.Values.Count(item => item.IsWeeds() || item.IsTwig() || item.QualifiedItemId == "(O)343" || item.QualifiedItemId == "(O)450"),
             UnbaitedCrabPots: farm.objects.Values.OfType<CrabPot>().Count(pot => pot.bait.Value is null && pot.heldObject.Value is null),
             BaitInChests: farm.objects.Values.OfType<Chest>().Sum(chest => chest.Items.OfType<Item>().Where(item => item.Category == SObject.baitCategory).Sum(item => item.Stack)),
             SpouseLocation: spouse?.currentLocation?.Name ?? "none",
