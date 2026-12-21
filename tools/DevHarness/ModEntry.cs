@@ -46,7 +46,8 @@ public sealed class ModEntry : Mod
             ["htdev_home"] = OnHome,
             ["htdev_talk"] = OnTalk,
             ["htdev_say"] = OnSay,
-            ["htdev_request"] = OnRequest
+            ["htdev_request"] = OnRequest,
+            ["htdev_daystart"] = OnDayStart
         };
 
         foreach ((string name, Action<string, string[]> handler) in handlers)
@@ -148,6 +149,15 @@ public sealed class ModEntry : Mod
     {
         Game1.player.isInBed.Value = true;
         Helper.Reflection.GetMethod(Game1.currentLocation, StartSleepMethod).Invoke();
+    }
+
+    private void OnDayStart(string command, string[] args)
+    {
+        if (!Context.IsWorldReady || !Context.IsMainPlayer || bridge is null)
+            return;
+
+        if (bridge.TryStartDay())
+            Monitor.Log("Ran Home Together's day start for every online farmer.", LogLevel.Info);
     }
 
     private void OnReport(string command, string[] args)

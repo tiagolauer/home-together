@@ -6,7 +6,7 @@ It prepares a save for testing (marriage at 14 hearts, coop, barn, slime hutch, 
 
 ## Use
 
-1. `dotnet build -c Release` here (deploys to `Mods/HomeTogether.DevHarness`).
+1. `dotnet build -c Release` here. It never copies itself into the game's `Mods` folder on its own; copy `bin/Release/net6.0` into a mods folder used only for testing, or build with `-p:EnableModDeploy=true -p:GameModsPath=<test mods folder>`.
 2. Start a **new** save with SMAPI. Do not use a save you care about: the setup changes it.
 3. Send commands either in the SMAPI console or by writing one per line to `Mods/HomeTogether.DevHarness/commands.txt` (read every second, then deleted).
 
@@ -19,6 +19,7 @@ It prepares a save for testing (marriage at 14 hearts, coop, barn, slime hutch, 
 | `htdev_away` / `htdev_home` | Moves the spouse to town or back home |
 | `htdev_say` | Talks to the spouse through the game's own conversation, so the queued line shows as it would for a player |
 | `htdev_talk` | Walks to the spouse and talks |
+| `htdev_daystart` | Host only: runs Home Together's day start again for every online farmer, so a farmhand gets a real chore report without a new day |
 | `htdev_request <chore>` | Stores a request for that chore tomorrow, as if the spouse had accepted |
 | `htdev_report` | Prints the current state |
 

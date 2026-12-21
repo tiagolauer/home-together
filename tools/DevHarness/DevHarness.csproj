@@ -11,6 +11,7 @@
     <EnableHarmony>false</EnableHarmony>
     <ModFolderName>HomeTogether.DevHarness</ModFolderName>
     <EnableModZip>false</EnableModZip>
+    <EnableModDeploy>false</EnableModDeploy>
   </PropertyGroup>
 
   <ItemGroup>

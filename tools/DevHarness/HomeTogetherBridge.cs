@@ -8,6 +8,7 @@ public sealed class HomeTogetherBridge
     private const string HomeTogetherId = "Alaska.HomeTogether";
     private const string RunCommand = "hometogether_run";
     private const string RunHandler = "OnRunCommand";
+    private const string DayStartedHandler = "OnDayStarted";
     private const string ModInstanceProperty = "Mod";
 
     private readonly IModHelper helper;
@@ -19,19 +20,23 @@ public sealed class HomeTogetherBridge
         this.monitor = monitor;
     }
 
-    public bool TryRun(string[] args)
+    public bool TryRun(string[] args) => TryInvoke(RunHandler, RunCommand, args);
+
+    public bool TryStartDay() => TryInvoke(DayStartedHandler, null, null);
+
+    private bool TryInvoke(string handlerName, params object?[] arguments)
     {
         IModInfo? info = helper.ModRegistry.Get(HomeTogetherId);
         object? mod = info?.GetType().GetProperty(ModInstanceProperty)?.GetValue(info);
-        MethodInfo? handler = mod?.GetType().GetMethod(RunHandler, BindingFlags.Instance | BindingFlags.NonPublic);
+        MethodInfo? handler = mod?.GetType().GetMethod(handlerName, BindingFlags.Instance | BindingFlags.NonPublic);
 
         if (mod is null || handler is null)
         {
-            monitor.Log("Could not reach Home Together's run command.", LogLevel.Warn);
+            monitor.Log($"Could not reach Home Together's {handlerName}.", LogLevel.Warn);
             return false;
         }
 
-        handler.Invoke(mod, new object[] { RunCommand, args });
+        handler.Invoke(mod, arguments);
         return true;
     }
 }
