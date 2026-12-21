@@ -13,11 +13,11 @@ It prepares a save for testing (marriage at 14 hearts, coop, barn, slime hutch, 
 | Command | What it does |
 |---|---|
 | `htdev_setup [spouse]` | Prepares the farm and sets the date to the day before Lewis's birthday |
-| `htdev_newday` | Sends the player to bed and sleeps; the DayStarted run is compared automatically |
+| `htdev_newday` | Sends the player to bed and sleeps; the pet bowl and slime water the game fills overnight are emptied again, then the DayStarted run is compared automatically |
 | `htdev_check [chore]` | Resets the farm state, runs `hometogether_run` and compares |
 | `htdev_dirty` | Resets the farm state only |
 | `htdev_away` / `htdev_home` | Moves the spouse to town or back home |
-| `htdev_say` | Shows the spouse's queued line on screen |
+| `htdev_say` | Talks to the spouse through the game's own conversation, so the queued line shows as it would for a player |
 | `htdev_talk` | Walks to the spouse and talks |
 | `htdev_request <chore>` | Stores a request for that chore tomorrow, as if the spouse had accepted |
 | `htdev_report` | Prints the current state |

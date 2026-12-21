@@ -28,6 +28,7 @@ public sealed class FarmSetup
     private const int CrabPotCount = 3;
     private static readonly string[] DebrisQualifiedIds = { "(O)343", "(O)450", "(O)294", "(O)675" };
     private const int DebrisCount = 15;
+    private const string BirthdayGiftDayKey = "Alaska.HomeTogether/BirthdayGiftDay";
 
     private static readonly Vector2 CoopTile = new(30, 20);
     private static readonly Vector2 BarnTile = new(38, 20);
@@ -59,6 +60,7 @@ public sealed class FarmSetup
         if (player.HouseUpgradeLevel < KitchenUpgradeLevel)
             player.daysUntilHouseUpgrade.Value = 1;
         Game1.dayOfMonth = dayBeforeBirthday;
+        player.modData.Remove(BirthdayGiftDayKey);
         Game1.weatherForTomorrow = SunnyWeather;
 
         if (!farm.buildings.Any(building => building.buildingType.Value == "Coop"))
@@ -125,23 +127,29 @@ public sealed class FarmSetup
                 house.objects.Remove(tile);
         }
 
-        foreach (PetBowl bowl in farm.buildings.OfType<PetBowl>())
-            bowl.watered.Value = false;
-
-        foreach (SlimeHutch hutch in indoors.OfType<SlimeHutch>())
-        {
-            for (int spot = 0; spot < hutch.waterSpots.Count; spot++)
-                hutch.waterSpots[spot] = false;
-        }
+        DryWaterSpots();
 
         foreach (Fence fence in farm.objects.Values.OfType<Fence>())
             fence.health.Value = fence.maxHealth.Value / 2;
 
-        player.modData.Remove("Alaska.HomeTogether/BirthdayGiftDay");
+        player.modData.Remove(BirthdayGiftDayKey);
 
         PlaceExtraChoreState(farm);
 
         monitor.Log("Farm state reset for a forced chore run.", LogLevel.Info);
+    }
+
+    public static void DryWaterSpots()
+    {
+        Farm farm = Game1.getFarm();
+        foreach (PetBowl bowl in farm.buildings.OfType<PetBowl>())
+            bowl.watered.Value = false;
+
+        foreach (SlimeHutch hutch in farm.buildings.Select(building => building.GetIndoors()).OfType<SlimeHutch>())
+        {
+            for (int spot = 0; spot < hutch.waterSpots.Count; spot++)
+                hutch.waterSpots[spot] = false;
+        }
     }
 
     private static void PlaceExtraChoreState(Farm farm)
