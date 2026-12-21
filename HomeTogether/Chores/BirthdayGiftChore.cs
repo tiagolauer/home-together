@@ -1,0 +1,36 @@
+using System.Globalization;
+using StardewValley;
+
+namespace HomeTogether.Chores;
+
+public sealed class BirthdayGiftChore : IChore
+{
+    private const string NpcToken = "npc";
+    private const string GiftDayKey = "Alaska.HomeTogether/BirthdayGiftDay";
+
+    public ChoreId Id => ChoreId.BirthdayGift;
+
+    public ChoreResult TryPerform(ChoreContext context)
+    {
+        string today = Game1.Date.TotalDays.ToString(CultureInfo.InvariantCulture);
+        if (context.Farmer.modData.TryGetValue(GiftDayKey, out string? giftDay) && giftDay == today)
+            return ChoreResult.Skipped("a birthday present was already brought today");
+
+        NPC? birthdayNpc = Utility.getTodaysBirthdayNPC();
+        if (birthdayNpc is null)
+            return ChoreResult.Skipped("nobody has a birthday today");
+
+        if (birthdayNpc.Name == context.Spouse.Name)
+            return ChoreResult.Skipped("it is the spouse's own birthday");
+
+        if (!context.Farmer.friendshipData.ContainsKey(birthdayNpc.Name))
+            return ChoreResult.Skipped($"the farmer has not met {birthdayNpc.Name}");
+
+        context.Farmer.changeFriendship(context.Config.BirthdayGiftFriendship, birthdayNpc);
+        context.Farmer.modData[GiftDayKey] = today;
+
+        return ChoreResult.Done(
+            $"gave {birthdayNpc.Name} a birthday gift",
+            new Dictionary<string, string> { [NpcToken] = birthdayNpc.displayName });
+    }
+}

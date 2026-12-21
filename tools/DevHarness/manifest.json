@@ -1,0 +1,10 @@
+{
+  "Name": "Home Together Dev Harness",
+  "Author": "Alaska",
+  "Version": "1.0.0",
+  "Description": "Test-only tools for Home Together. Not for players.",
+  "UniqueID": "Alaska.HomeTogether.DevHarness",
+  "EntryDll": "HomeTogether.DevHarness.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": []
+}

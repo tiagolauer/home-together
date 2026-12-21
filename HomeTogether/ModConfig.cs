@@ -1,0 +1,36 @@
+namespace HomeTogether;
+
+public sealed class ModConfig
+{
+    public int MinHearts { get; set; } = 10;
+
+    public int MaxChoresPerDay { get; set; } = 3;
+
+    public bool SpouseDialogue { get; set; } = true;
+
+    public bool ShowHudMessages { get; set; }
+
+    public int BirthdayGiftFriendship { get; set; } = 80;
+
+    public Dictionary<ChoreId, ChoreSettings> Chores { get; set; } = new()
+    {
+        [ChoreId.WaterCrops] = new ChoreSettings { DailyChance = 0.4 },
+        [ChoreId.FeedAnimals] = new ChoreSettings { DailyChance = 0.3 },
+        [ChoreId.PetAnimals] = new ChoreSettings { DailyChance = 0.3 },
+        [ChoreId.FillPetBowl] = new ChoreSettings { DailyChance = 0.5 },
+        [ChoreId.WaterSlimes] = new ChoreSettings { DailyChance = 0.3 },
+        [ChoreId.RepairFences] = new ChoreSettings { DailyChance = 0.1 },
+        [ChoreId.MakeBreakfast] = new ChoreSettings { DailyChance = 0.2 },
+        [ChoreId.BirthdayGift] = new ChoreSettings { DailyChance = 0.5 }
+    };
+
+    public ChoreSettings SettingsFor(ChoreId id)
+    {
+        if (Chores.TryGetValue(id, out ChoreSettings? settings))
+            return settings;
+
+        ChoreSettings created = new();
+        Chores[id] = created;
+        return created;
+    }
+}

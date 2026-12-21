@@ -1,0 +1,41 @@
+# Feature map — Home Together
+
+Update this file in the same commit whenever a chore, setting, message, command or event changes.
+
+## How to run
+
+1. `cd HomeTogether && dotnet build -c Release` (deploys to the game's `Mods/HomeTogether`).
+2. Launch `StardewModdingAPI.exe` from the game folder.
+3. Load a save where the player is married (or has a roommate) with at least `MinHearts` hearts and the spouse at home.
+
+## Daily flow
+
+| Feature | How to reach it | Code |
+|---|---|---|
+| Daily chore run | Start a new day as the host, married, enough hearts, spouse at home | `HomeTogether/ModEntry.cs` (`OnDayStarted`) |
+| Eligibility (married, hearts, spouse at home) | Automatic before any run | `HomeTogether/ChoreContextFactory.cs` |
+| Chore order, chances and daily limit | Automatic on each run | `HomeTogether/ChoreRunner.cs` (`RunDay`) |
+| Spouse line about the chores | Talk to the spouse that day | `HomeTogether/ModEntry.cs` (`Report`), `HomeTogether/ChoreMessages.cs` (`DialogueFor`) |
+| Corner messages | `ShowHudMessages: true`; one per second once the player can move | `HomeTogether/ModEntry.cs` (`OnOneSecondUpdateTicked`), `ChoreMessages.HudFor` |
+| Text (en, pt) | Game language | `HomeTogether/i18n/default.json`, `HomeTogether/i18n/pt.json` |
+| Settings file | `Mods/HomeTogether/config.json` | `HomeTogether/ModConfig.cs`, `HomeTogether/ChoreSettings.cs` |
+| Settings menu | Title screen cog or in-game options, with Generic Mod Config Menu installed | `HomeTogether/Integrations/ConfigMenu.cs`, `IGenericModConfigMenuApi.cs` |
+| Run now | SMAPI console: `hometogether_run [all|<chore>]` | `HomeTogether/ModEntry.cs` (`OnRunCommand`), `ChoreRunner.RunForced` |
+
+## Chores
+
+| Chore | In-game effect | Code |
+|---|---|---|
+| WaterCrops | Dry crops watered on the farm, greenhouse and farmhouse pots | `HomeTogether/Chores/WaterCropsChore.cs` |
+| FeedAnimals | Hay troughs filled from the silos | `HomeTogether/Chores/FeedAnimalsChore.cs` |
+| PetAnimals | Unpetted animals auto-petted (`wasAutoPet`) | `HomeTogether/Chores/PetAnimalsChore.cs` |
+| FillPetBowl | Pet bowl full | `HomeTogether/Chores/FillPetBowlChore.cs` |
+| WaterSlimes | Slime hutch water spots full | `HomeTogether/Chores/WaterSlimesChore.cs` |
+| RepairFences | Damaged fences back to full health | `HomeTogether/Chores/RepairFencesChore.cs` |
+| MakeBreakfast | Breakfast dish in the fridge | `HomeTogether/Chores/MakeBreakfastChore.cs` |
+| BirthdayGift | Birthday villager gains friendship, once per day (`modData`) | `HomeTogether/Chores/BirthdayGiftChore.cs` |
+
+## How to verify
+
+- Automated: `tools/DevHarness` (see its README). `htdev_setup` then `htdev_newday` prints PASS/FAIL for all 8 chores and the spouse line.
+- Manual: the SMAPI log has one line per chore tried (`WaterCrops: Done (...)`; `Skipped` lines are TRACE level).
