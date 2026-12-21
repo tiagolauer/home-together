@@ -20,7 +20,7 @@ Update this file in the same commit whenever a chore, setting, message, command 
 | Spouse personality (chore weights, own lines) | Automatic; asset `Mods/Alaska.HomeTogether/Spouses`, defaults in `assets/spouses.json` | `HomeTogether/Spouses/` (`SpouseProfileAsset`, `SpouseProfileResolver`, `SpouseProfile`), `ChoreRunner.ChanceFor`, `ChoreMessages.DialogueFor` |
 | Ask for help tomorrow | Close a conversation with the spouse (once per day, `AllowRequests`); console `hometogether_ask` | `HomeTogether/Requests/` (`ChoreRequestMenu`, `RequestJudge`, `ChoreRequestStore`), `ModEntry.OnMenuChanged`, `ChoreRunner.RunDay` |
 | Corner messages | `ShowHudMessages: true`; one per second once the player can move | `HomeTogether/ModEntry.cs` (`OnOneSecondUpdateTicked`), `ChoreMessages.HudFor` |
-| Text (en, pt), including the default spouse lines | Game language | `HomeTogether/i18n/default.json`, `HomeTogether/i18n/pt.json` |
+| Text in every game language (en, pt, es, de, fr, it, ru, zh, ja, ko, tr, hu), including the default spouse lines | Game language | `HomeTogether/i18n/*.json`; chore lists are joined with `dialogue.separator` and `dialogue.and` as written, spaces included (`ChoreMessages.JoinNaturally`) |
 | Settings file | `Mods/HomeTogether/config.json` | `HomeTogether/ModConfig.cs`, `HomeTogether/ChoreSettings.cs` |
 | Settings menu | Title screen cog or in-game options, with Generic Mod Config Menu installed | `HomeTogether/Integrations/ConfigMenu.cs`, `IGenericModConfigMenuApi.cs` |
 | Run now | SMAPI console: `hometogether_run [all|<chore>]` | `HomeTogether/ModEntry.cs` (`OnRunCommand`), `ChoreRunner.RunForced` |

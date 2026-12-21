@@ -94,6 +94,12 @@ Spouse preferences and lines live in the asset `Mods/Alaska.HomeTogether/Spouses
 
 The asset is read once each morning, so conditional edits take effect the next day.
 
+## Translations
+
+The mod speaks every language the game supports: English, Portuguese, Spanish, German, French, Italian, Russian, Chinese, Japanese, Korean, Turkish and Hungarian. All text, including each spouse's lines, lives in `HomeTogether/i18n`.
+
+To fix or add a translation, copy `i18n/default.json` to `i18n/<language code>.json`, translate the values and keep the keys, the `{{tokens}}` and the dialogue commands such as `$h`. `dialogue.separator` and `dialogue.and` are used exactly as written, spaces included, to join the list of chores (for example `", "` and `" and "` in English, `"、"` and `"と"` in Japanese). Open an issue or a pull request with the file.
+
 ## Console command
 
 `hometogether_run [all|<chore>]` runs chores right away, ignoring chances and the daily limit. Useful for testing your setup.
