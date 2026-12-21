@@ -89,7 +89,7 @@
   "spouse.Maru.accept": "Ok! Lo inserisco nella mia tabella di marcia.$h",
   "spouse.Maru.refuse": "Domani ho un esperimento in corso. Scusa!$s",
   "spouse.Penny.accept": "Certo, sarò felice di aiutare.$h",
-  "spouse.Penny.refuse": "Mi dispiace, domani ho promesso una lezione ai ragazzi.$s",
+  "spouse.Penny.refuse": "Mi dispiace, ho promesso ai ragazzi una lezione per domani.$s",
   "spouse.Sam.accept": "Ci penso io! Metterò la sveglia. Probabilmente.$h",
   "spouse.Sam.refuse": "Ah, accidenti, ho le prove con la band. Scusa!$s",
   "spouse.Sebastian.accept": "...Sì, ok. Lo faccio.",
