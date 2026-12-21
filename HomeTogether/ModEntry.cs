@@ -44,7 +44,7 @@ public sealed class ModEntry : Mod
 
     private void OnDayStarted(object? sender, DayStartedEventArgs e)
     {
-        if (runner is null || profiles is null || !Context.IsMainPlayer)
+        if (runner is null || !Context.IsMainPlayer)
             return;
 
         Result<ChoreContext> context = ChoreContextFactory.Create(config);
@@ -60,7 +60,7 @@ public sealed class ModEntry : Mod
 
     private void OnRunCommand(string command, string[] args)
     {
-        if (runner is null || profiles is null)
+        if (runner is null)
             return;
 
         if (!Context.IsWorldReady || !Context.IsMainPlayer)

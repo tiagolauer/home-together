@@ -105,11 +105,16 @@ public sealed class SpouseProfileResolver
 
     private bool TryParseChore(string key, string profile, out ChoreId id)
     {
-        if (Enum.TryParse(key, ignoreCase: true, out id) && Enum.IsDefined(id))
-            return true;
+        id = default;
+        string? name = Enum.GetNames<ChoreId>().FirstOrDefault(candidate => candidate.Equals(key, StringComparison.OrdinalIgnoreCase));
+        if (name is null)
+        {
+            ReportOnce($"{profile}.chore.{key}", $"Profile '{profile}' mentions unknown chore '{key}'. Known chores: {string.Join(", ", Enum.GetNames<ChoreId>())}.");
+            return false;
+        }
 
-        ReportOnce($"{profile}.chore.{key}", $"Profile '{profile}' mentions unknown chore '{key}'. Known chores: {string.Join(", ", Enum.GetNames<ChoreId>())}.");
-        return false;
+        id = Enum.Parse<ChoreId>(name);
+        return true;
     }
 
     private static List<string> Clean(IEnumerable<string>? lines) =>
