@@ -43,6 +43,8 @@ public sealed class SpouseProfileAsset
         {
             ChoreWeights = new Dictionary<string, double>(keys.ChoreWeights ?? new Dictionary<string, double>()),
             Intro = TranslateAll(spouse, keys.Intro),
+            Accept = TranslateAll(spouse, keys.Accept),
+            Refuse = TranslateAll(spouse, keys.Refuse),
             Chores = (keys.Chores ?? new Dictionary<string, List<string>>())
                 .ToDictionary(entry => entry.Key, entry => TranslateAll(spouse, entry.Value))
         };

@@ -17,6 +17,7 @@ Update this file in the same commit whenever a chore, setting, message, command 
 | Chore order, chances and daily limit | Automatic on each run | `HomeTogether/ChoreRunner.cs` (`RunDay`) |
 | Spouse line about the chores | Talk to the spouse that day | `HomeTogether/ModEntry.cs` (`Report`), `HomeTogether/ChoreMessages.cs` (`DialogueFor`) |
 | Spouse personality (chore weights, own lines) | Automatic; asset `Mods/Alaska.HomeTogether/Spouses`, defaults in `assets/spouses.json` | `HomeTogether/Spouses/` (`SpouseProfileAsset`, `SpouseProfileResolver`, `SpouseProfile`), `ChoreRunner.ChanceFor`, `ChoreMessages.DialogueFor` |
+| Ask for help tomorrow | Close a conversation with the spouse (once per day, `AllowRequests`); console `hometogether_ask` | `HomeTogether/Requests/` (`ChoreRequestMenu`, `RequestJudge`, `ChoreRequestStore`), `ModEntry.OnMenuChanged`, `ChoreRunner.RunDay` |
 | Corner messages | `ShowHudMessages: true`; one per second once the player can move | `HomeTogether/ModEntry.cs` (`OnOneSecondUpdateTicked`), `ChoreMessages.HudFor` |
 | Text (en, pt), including the default spouse lines | Game language | `HomeTogether/i18n/default.json`, `HomeTogether/i18n/pt.json` |
 | Settings file | `Mods/HomeTogether/config.json` | `HomeTogether/ModConfig.cs`, `HomeTogether/ChoreSettings.cs` |
