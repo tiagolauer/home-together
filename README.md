@@ -4,12 +4,14 @@ A SMAPI mod for Stardew Valley 1.6 where your spouse helps around the farm. Each
 
 Vanilla spouses already do one random chore now and then. Home Together runs alongside that and makes the routine configurable.
 
+**Download:** [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57450). SMAPI checks for updates there automatically.
+
 ## Chores
 
 | Chore | What it does | Skipped when |
 |---|---|---|
 | WaterCrops | Waters dry crops on the farm, in the greenhouse and in garden pots inside the farmhouse | Nothing is dry; outdoor spots are skipped when it rains |
-| FeedAnimals | Fills the hay troughs in coops and barns from the silos | The silos are empty, or there are no animals |
+| FeedAnimals | Fills the hay troughs in coops and barns from the silos | The silos are empty, there are no animals, or every trough is already full |
 | PetAnimals | Pets every animal not yet petted today, the same way an Auto-Petter does | Every animal was already petted |
 | FillPetBowl | Fills the pet's water bowl | The bowl is already full |
 | WaterSlimes | Fills the water spots in slime hutches | All spots are already full |

@@ -32,11 +32,11 @@ public sealed class MakeBreakfastChore : IChore
 
         string itemId = BreakfastItemIds[context.Random.Next(BreakfastItemIds.Length)];
         Item dish = ItemRegistry.Create(itemId);
-        string dishName = dish.DisplayName.ToLowerInvariant();
+        string dishName = dish.DisplayName;
 
         Item? leftover = fridge.addItem(dish);
         if (leftover is not null)
-            return ChoreResult.Failed("the fridge is full");
+            return ChoreResult.Skipped("the fridge is full");
 
         return ChoreResult.Done(
             $"left {itemId} in the fridge",
