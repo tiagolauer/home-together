@@ -27,7 +27,7 @@ Update this file in the same commit whenever a chore, setting, message, command 
 | Chore | In-game effect | Code |
 |---|---|---|
 | WaterCrops | Dry crops watered on the farm, greenhouse and farmhouse pots | `HomeTogether/Chores/WaterCropsChore.cs` |
-| FeedAnimals | Hay troughs filled from the silos | `HomeTogether/Chores/FeedAnimalsChore.cs` |
+| FeedAnimals | Empty hay troughs filled from the silos; skipped when all are full | `HomeTogether/Chores/FeedAnimalsChore.cs` |
 | PetAnimals | Unpetted animals auto-petted (`wasAutoPet`) | `HomeTogether/Chores/PetAnimalsChore.cs` |
 | FillPetBowl | Pet bowl full | `HomeTogether/Chores/FillPetBowlChore.cs` |
 | WaterSlimes | Slime hutch water spots full | `HomeTogether/Chores/WaterSlimesChore.cs` |
