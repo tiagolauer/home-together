@@ -3,6 +3,7 @@ using StardewValley.Buildings;
 using StardewValley.Locations;
 using StardewValley.Objects;
 using StardewValley.TerrainFeatures;
+using SObject = StardewValley.Object;
 
 namespace HomeTogether.DevHarness;
 
@@ -17,6 +18,11 @@ public sealed record FarmSnapshot(
     int DamagedFences,
     int FridgeItems,
     int BirthdayNpcPoints,
+    int UncollectedProducts,
+    int ProductsInAnimalChests,
+    int FarmDebris,
+    int UnbaitedCrabPots,
+    int BaitInChests,
     string SpouseLocation,
     string SpouseTopDialogue)
 {
@@ -43,6 +49,11 @@ public sealed record FarmSnapshot(
             DamagedFences: farm.objects.Values.OfType<Fence>().Count(fence => fence.health.Value < fence.maxHealth.Value),
             FridgeItems: home.fridge.Value?.Items.OfType<Item>().Sum(item => item.Stack) ?? 0,
             BirthdayNpcPoints: player.friendshipData.TryGetValue(birthdayNpc, out Friendship friendship) ? friendship.Points : -1,
+            UncollectedProducts: indoors.OfType<AnimalHouse>().Sum(house => house.objects.Values.Count(item => item.IsSpawnedObject) + house.animals.Values.Count(animal => !string.IsNullOrEmpty(animal.currentProduce.Value) && animal.GetHarvestType() == StardewValley.GameData.FarmAnimals.FarmAnimalHarvestType.HarvestWithTool)),
+            ProductsInAnimalChests: indoors.OfType<AnimalHouse>().SelectMany(house => house.objects.Values.OfType<Chest>()).Sum(chest => chest.Items.OfType<Item>().Sum(item => item.Stack)),
+            FarmDebris: farm.objects.Values.Count(item => item.IsWeeds() || item.IsBreakableStone() || item.IsTwig()),
+            UnbaitedCrabPots: farm.objects.Values.OfType<CrabPot>().Count(pot => pot.bait.Value is null && pot.heldObject.Value is null),
+            BaitInChests: farm.objects.Values.OfType<Chest>().Sum(chest => chest.Items.OfType<Item>().Where(item => item.Category == SObject.baitCategory).Sum(item => item.Stack)),
             SpouseLocation: spouse?.currentLocation?.Name ?? "none",
             SpouseTopDialogue: spouse is not null && spouse.CurrentDialogue.Count > 0 ? spouse.CurrentDialogue.Peek().getCurrentDialogue() : "none");
     }

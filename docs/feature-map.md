@@ -35,8 +35,11 @@ Update this file in the same commit whenever a chore, setting, message, command 
 | RepairFences | Damaged fences back to full health | `HomeTogether/Chores/RepairFencesChore.cs` |
 | MakeBreakfast | Breakfast dish in the fridge | `HomeTogether/Chores/MakeBreakfastChore.cs` |
 | BirthdayGift | Birthday villager gains friendship, once per day (`modData`) | `HomeTogether/Chores/BirthdayGiftChore.cs` |
+| CollectAnimalProducts (off by default) | Floor products and milk/wool from animal houses into a chest in the same building; skipped with an Auto-Grabber | `HomeTogether/Chores/CollectAnimalProductsChore.cs` |
+| ClearDebris (off by default) | Up to `DebrisPerDay` weeds, stones and twigs removed from the farm, no drops | `HomeTogether/Chores/ClearDebrisChore.cs` |
+| RefillCrabPots (off by default) | Bait from farm chests into empty crab pots in every location; skipped with Mariner | `HomeTogether/Chores/RefillCrabPotsChore.cs` |
 
 ## How to verify
 
-- Automated: `tools/DevHarness` (see its README). `htdev_setup` then `htdev_newday` prints PASS/FAIL for all 8 chores and the spouse line.
+- Automated: `tools/DevHarness` (see its README). `htdev_setup` then `htdev_newday` prints PASS/FAIL for all 11 chores and the spouse line.
 - Manual: the SMAPI log has one line per chore tried (`WaterCrops: Done (...)`; `Skipped` lines are TRACE level).

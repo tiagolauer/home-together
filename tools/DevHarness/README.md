@@ -2,7 +2,7 @@
 
 Test-only SMAPI mod. Never ship it.
 
-It prepares a save for testing (marriage at 14 hearts, coop, barn, slime hutch, silo, animals, hay, dry crops, damaged fences, a garden pot, a greenhouse crop and Lewis's birthday the next morning) and compares the farm before and after the chores run.
+It prepares a save for testing (marriage at 14 hearts, coop, barn, slime hutch, silo, animals, hay, dry crops, damaged fences, a garden pot, a greenhouse crop, a chest, an egg and milk in the animal houses, weeds and stones, unbaited crab pots with a bait chest, and Lewis's birthday the next morning) and compares the farm before and after the chores run.
 
 ## Use
 
@@ -21,6 +21,6 @@ It prepares a save for testing (marriage at 14 hearts, coop, barn, slime hutch, 
 | `htdev_talk` | Walks to the spouse and talks |
 | `htdev_report` | Prints the current state |
 
-For a real-day test, set every `DailyChance` to `1` and `MaxChoresPerDay` to `8` in Home Together's config first.
+For a real-day test, set every `DailyChance` to `1`, turn on the chores that are off by default (`CollectAnimalProducts`, `ClearDebris`, `RefillCrabPots`) and set `MaxChoresPerDay` to `11` in Home Together's config first.
 
 To turn the harness off, rename its folder in `Mods` to start with a dot.

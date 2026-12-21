@@ -14,25 +14,33 @@ public sealed class ModConfig
 
     public int BirthdayGiftFriendship { get; set; } = 80;
 
-    public Dictionary<ChoreId, ChoreSettings> Chores { get; set; } = new()
-    {
-        [ChoreId.WaterCrops] = new ChoreSettings { DailyChance = 0.4 },
-        [ChoreId.FeedAnimals] = new ChoreSettings { DailyChance = 0.3 },
-        [ChoreId.PetAnimals] = new ChoreSettings { DailyChance = 0.3 },
-        [ChoreId.FillPetBowl] = new ChoreSettings { DailyChance = 0.5 },
-        [ChoreId.WaterSlimes] = new ChoreSettings { DailyChance = 0.3 },
-        [ChoreId.RepairFences] = new ChoreSettings { DailyChance = 0.1 },
-        [ChoreId.MakeBreakfast] = new ChoreSettings { DailyChance = 0.2 },
-        [ChoreId.BirthdayGift] = new ChoreSettings { DailyChance = 0.5 }
-    };
+    public int DebrisPerDay { get; set; } = 10;
+
+    public Dictionary<ChoreId, ChoreSettings> Chores { get; set; } = Enum.GetValues<ChoreId>().ToDictionary(id => id, DefaultSettingsFor);
 
     public ChoreSettings SettingsFor(ChoreId id)
     {
         if (Chores.TryGetValue(id, out ChoreSettings? settings))
             return settings;
 
-        ChoreSettings created = new();
+        ChoreSettings created = DefaultSettingsFor(id);
         Chores[id] = created;
         return created;
     }
+
+    private static ChoreSettings DefaultSettingsFor(ChoreId id) => id switch
+    {
+        ChoreId.WaterCrops => new ChoreSettings { DailyChance = 0.4 },
+        ChoreId.FeedAnimals => new ChoreSettings { DailyChance = 0.3 },
+        ChoreId.PetAnimals => new ChoreSettings { DailyChance = 0.3 },
+        ChoreId.FillPetBowl => new ChoreSettings { DailyChance = 0.5 },
+        ChoreId.WaterSlimes => new ChoreSettings { DailyChance = 0.3 },
+        ChoreId.RepairFences => new ChoreSettings { DailyChance = 0.1 },
+        ChoreId.MakeBreakfast => new ChoreSettings { DailyChance = 0.2 },
+        ChoreId.BirthdayGift => new ChoreSettings { DailyChance = 0.5 },
+        ChoreId.CollectAnimalProducts => new ChoreSettings { Enabled = false, DailyChance = 0.5 },
+        ChoreId.ClearDebris => new ChoreSettings { Enabled = false, DailyChance = 0.3 },
+        ChoreId.RefillCrabPots => new ChoreSettings { Enabled = false, DailyChance = 0.4 },
+        _ => new ChoreSettings { Enabled = false }
+    };
 }

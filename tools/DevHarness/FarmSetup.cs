@@ -5,6 +5,7 @@ using StardewValley.Buildings;
 using StardewValley.Locations;
 using StardewValley.Objects;
 using StardewValley.TerrainFeatures;
+using SObject = StardewValley.Object;
 
 namespace HomeTogether.DevHarness;
 
@@ -20,6 +21,13 @@ public sealed class FarmSetup
     private const string HayQualifiedId = "(O)178";
     private const int CropRowLength = 6;
     private const int FenceCount = 6;
+    private const string EggQualifiedId = "(O)176";
+    private const string MilkItemId = "184";
+    private const string BaitQualifiedId = "(O)685";
+    private const int BaitStack = 5;
+    private const int CrabPotCount = 3;
+    private static readonly string[] DebrisQualifiedIds = { "(O)343", "(O)450", "(O)294", "(O)675" };
+    private const int DebrisCount = 15;
 
     private static readonly Vector2 CoopTile = new(30, 20);
     private static readonly Vector2 BarnTile = new(38, 20);
@@ -30,6 +38,9 @@ public sealed class FarmSetup
     private static readonly Vector2 FenceRowStart = new(30, 33);
     private static readonly Vector2 GreenhouseCropTile = new(10, 15);
     private static readonly Vector2 HousePotTile = new(8, 8);
+    private static readonly Vector2 DebrisRowStart = new(30, 36);
+    private static readonly Vector2 CrabPotRowStart = new(30, 39);
+    private static readonly Vector2 BaitChestTile = new(36, 39);
 
     private readonly IMonitor monitor;
 
@@ -67,7 +78,9 @@ public sealed class FarmSetup
         for (int offset = 0; offset < FenceCount; offset++)
             PlaceDamagedFence(farm, FenceRowStart + new Vector2(offset, 0));
 
-        monitor.Log($"Setup done: married to {spouseName}, met {birthdayNpc}, day set to {dayBeforeBirthday}, buildings, 3 animals, {SiloHay} hay, {CropRowLength + 2} dry crops and {FenceCount} damaged fences. Run htdev_newday next.", LogLevel.Info);
+        PlaceExtraChoreState(farm);
+
+        monitor.Log($"Setup done: married to {spouseName}, met {birthdayNpc}, day set to {dayBeforeBirthday}, buildings, 3 animals, {SiloHay} hay, {CropRowLength + 2} dry crops, {FenceCount} damaged fences, chests in the animal houses, {DebrisCount} debris and {CrabPotCount} unbaited crab pots. Run htdev_newday next.", LogLevel.Info);
     }
 
     private void BuildBuildingsAndAnimals(Farm farm, Farmer player)
@@ -126,7 +139,70 @@ public sealed class FarmSetup
 
         player.modData.Remove("Alaska.HomeTogether/BirthdayGiftDay");
 
+        PlaceExtraChoreState(farm);
+
         monitor.Log("Farm state reset for a forced chore run.", LogLevel.Info);
+    }
+
+    private static void PlaceExtraChoreState(Farm farm)
+    {
+        foreach (AnimalHouse house in farm.buildings.Select(building => building.GetIndoors()).OfType<AnimalHouse>())
+        {
+            if (!house.objects.Values.OfType<Chest>().Any())
+                PlaceAtFreeTile(house, new Chest(true));
+
+            PlaceAtFreeTile(house, SpawnedEgg());
+
+            foreach (FarmAnimal animal in house.animals.Values.Where(animal => animal.GetHarvestType() == StardewValley.GameData.FarmAnimals.FarmAnimalHarvestType.HarvestWithTool))
+                animal.currentProduce.Value = MilkItemId;
+        }
+
+        for (int offset = 0; offset < DebrisCount; offset++)
+        {
+            Vector2 tile = DebrisRowStart + new Vector2(offset % 8, offset / 8);
+            farm.terrainFeatures.Remove(tile);
+            farm.objects[tile] = ItemRegistry.Create<SObject>(DebrisQualifiedIds[offset % DebrisQualifiedIds.Length]);
+        }
+
+        for (int offset = 0; offset < CrabPotCount; offset++)
+        {
+            Vector2 tile = CrabPotRowStart + new Vector2(offset, 0);
+            farm.terrainFeatures.Remove(tile);
+            farm.objects[tile] = new CrabPot { TileLocation = tile };
+        }
+
+        farm.terrainFeatures.Remove(BaitChestTile);
+        Chest baitChest = new(true) { TileLocation = BaitChestTile };
+        baitChest.addItem(ItemRegistry.Create(BaitQualifiedId, BaitStack));
+        farm.objects[BaitChestTile] = baitChest;
+    }
+
+    private static SObject SpawnedEgg()
+    {
+        SObject egg = ItemRegistry.Create<SObject>(EggQualifiedId);
+        egg.IsSpawnedObject = true;
+        return egg;
+    }
+
+    private static void PlaceAtFreeTile(GameLocation location, SObject item)
+    {
+        int width = location.Map.Layers[0].LayerWidth;
+        int height = location.Map.Layers[0].LayerHeight;
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                Vector2 tile = new(x, y);
+                if (!location.CanItemBePlacedHere(tile))
+                    continue;
+
+                item.TileLocation = tile;
+                location.objects[tile] = item;
+                return;
+            }
+        }
+
+        throw new InvalidOperationException($"No free tile in {location.NameOrUniqueName}.");
     }
 
     private static void Marry(Farmer player, string spouseName)

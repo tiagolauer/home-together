@@ -7,6 +7,9 @@
   "hud.RepairFences": "{{spouse}} consertou as cercas quebradas.",
   "hud.MakeBreakfast": "{{spouse}} deixou {{dish}} na geladeira pra você.",
   "hud.BirthdayGift": "{{spouse}} levou um presente de aniversário para {{npc}}.",
+  "hud.CollectAnimalProducts": "{{spouse}} recolheu {{count}} produtos dos animais e guardou no baú.",
+  "hud.ClearDebris": "{{spouse}} tirou {{count}} matos e pedras da fazenda.",
+  "hud.RefillCrabPots": "{{spouse}} colocou isca em {{count}} covos.",
 
   "dialogue.intro": "Acordei cedo hoje e {{chores}}.$h",
   "dialogue.separator": ",",
@@ -20,6 +23,9 @@
   "dialogue.RepairFences": "consertei as cercas",
   "dialogue.MakeBreakfast": "deixei {{dish}} na geladeira pra você",
   "dialogue.BirthdayGift": "levei um presente de aniversário para {{npc}}",
+  "dialogue.CollectAnimalProducts": "recolhi os produtos dos animais e guardei no baú",
+  "dialogue.ClearDebris": "tirei um pouco de mato e pedra da fazenda",
+  "dialogue.RefillCrabPots": "coloquei isca nova nos covos",
 
   "spouse.Abigail.intro.1": "Não consegui dormir, então saí antes do sol nascer e {{chores}}. Bem melhor que ficar olhando pro teto.$h",
   "spouse.Abigail.intro.2": "Tá, não surta, mas eu {{chores}}. Até que foi divertido.$h",
@@ -82,6 +88,11 @@
   "config.chore.RepairFences": "Consertar cercas",
   "config.chore.MakeBreakfast": "Fazer o café da manhã",
   "config.chore.BirthdayGift": "Presentes de aniversário",
+  "config.chore.CollectAnimalProducts": "Recolher produtos dos animais",
+  "config.chore.ClearDebris": "Limpar mato e pedras",
+  "config.chore.RefillCrabPots": "Isca nos covos",
+  "config.debris-per-day": "Limpeza por dia",
+  "config.debris-per-day.tooltip": "O máximo de matos, pedras e galhos que o cônjuge limpa num dia.",
   "config.chore.enabled": "Ligada",
   "config.chore.chance": "Chance diária",
   "config.chore.chance.tooltip": "Probabilidade de o cônjuge tentar esta tarefa a cada manhã."
