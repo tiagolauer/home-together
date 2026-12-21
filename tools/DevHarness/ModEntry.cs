@@ -163,7 +163,7 @@ public sealed class ModEntry : Mod
             return;
         }
 
-        Game1.DrawDialogue(spouse.CurrentDialogue.Peek());
+        Game1.drawDialogue(spouse);
     }
 
     private void OnRequest(string command, string[] args)
