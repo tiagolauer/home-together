@@ -18,6 +18,11 @@ Vanilla spouses already do one random chore now and then. Home Together runs alo
 | RepairFences | Restores damaged fences to full health | No fence is damaged |
 | MakeBreakfast | Leaves a breakfast dish in the fridge | The house has no kitchen yet, or the fridge is full |
 | BirthdayGift | Brings a present to the villager whose birthday is today (once per day) | No birthday, it is the spouse's own, you have not met them, or a present was already brought today |
+| CollectAnimalProducts *(off by default)* | Picks up eggs and other products from the coop floor, milks and shears the animals, and stores everything in a chest inside the same building | The building has no chest, the chest is full, or it has an Auto-Grabber |
+| ClearDebris *(off by default)* | Removes up to `DebrisPerDay` weeds, plain stones and twigs from the farm. Ore nodes, geodes and other special rocks are left alone. You get no fiber or stone from them | Nothing to clear |
+| RefillCrabPots *(off by default)* | Puts bait in empty crab pots anywhere, using regular Bait from chests on your farm (never Deluxe, Magic or targeted bait) | You have the Mariner profession, no pot is empty, or there is no regular Bait in your farm chests |
+
+The last three are off by default because they overlap with automation mods such as Automate, and they make the game easier. Turn them on in the config if you want them.
 
 Your spouse only helps when they are home (in the farmhouse or on the farm) and you have at least `MinHearts` hearts with them.
 
@@ -39,6 +44,7 @@ Edit `config.json` (created on first launch), or use [Generic Mod Config Menu](h
 | `SpousePreferences` | true | Each spouse leans toward some chores and away from others |
 | `ShowHudMessages` | false | Also show a corner message for each chore |
 | `BirthdayGiftFriendship` | 80 | Friendship points the birthday villager gains |
+| `DebrisPerDay` | 10 | Weeds, stones and twigs cleared per day, at most |
 | `Chores.<Chore>.Enabled` | true | Turn a chore on or off |
 | `Chores.<Chore>.DailyChance` | varies | Chance from 0 to 1 that the chore is tried each morning |
 
@@ -74,7 +80,7 @@ Spouse preferences and lines live in the asset `Mods/Alaska.HomeTogether/Spouses
 - `Intro`: whole lines; one is picked at random. `{chores}` becomes the list of chores done. Portrait commands like `$h` go here, at the end.
 - `Chores`: chore name to one or more short past-tense phrases that fit inside the intro. `MakeBreakfast` can use `{dish}` and `BirthdayGift` can use `{npc}`.
 - Use single braces (`{chores}`): Content Patcher reads `{{...}}` as its own tokens and rejects the patch.
-- Chore names: `WaterCrops`, `FeedAnimals`, `PetAnimals`, `FillPetBowl`, `WaterSlimes`, `RepairFences`, `MakeBreakfast`, `BirthdayGift`.
+- Chore names: `WaterCrops`, `FeedAnimals`, `PetAnimals`, `FillPetBowl`, `WaterSlimes`, `RepairFences`, `MakeBreakfast`, `BirthdayGift`, `CollectAnimalProducts`, `ClearDebris`, `RefillCrabPots`. `CollectAnimalProducts`, `ClearDebris` and `RefillCrabPots` can use `{count}`.
 - Conditions such as hearts, season or weather go in Content Patcher's `When`.
 - Mistakes (an unknown chore, a negative weight) show as a warning in the SMAPI log, and the default is used instead.
 

@@ -10,6 +10,7 @@ public sealed class ConfigMenu
     private const int FriendshipStep = 10;
     private const float ChanceStep = 0.05f;
     private const float PercentFactor = 100f;
+    private const int MaxDebrisPerDay = 50;
 
     private readonly IModHelper helper;
     private readonly IManifest manifest;
@@ -66,6 +67,9 @@ public sealed class ConfigMenu
             1f,
             ChanceStep,
             value => $"{Math.Round(value * PercentFactor)}%");
+
+        if (id == ChoreId.ClearDebris)
+            api.AddNumberOption(manifest, () => current().DebrisPerDay, value => current().DebrisPerDay = value, () => T("config.debris-per-day"), () => T("config.debris-per-day.tooltip"), 1, MaxDebrisPerDay);
     }
 
     private string T(string key) => helper.Translation.Get(key).ToString();

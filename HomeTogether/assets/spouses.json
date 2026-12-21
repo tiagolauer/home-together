@@ -28,6 +28,15 @@
       ],
       "BirthdayGift": [
         "dialogue.BirthdayGift"
+      ],
+      "CollectAnimalProducts": [
+        "dialogue.CollectAnimalProducts"
+      ],
+      "ClearDebris": [
+        "dialogue.ClearDebris"
+      ],
+      "RefillCrabPots": [
+        "dialogue.RefillCrabPots"
       ]
     }
   },
@@ -51,7 +60,8 @@
     "ChoreWeights": {
       "FeedAnimals": 1.5,
       "RepairFences": 1.5,
-      "FillPetBowl": 1.5
+      "FillPetBowl": 1.5,
+      "ClearDebris": 1.5
     },
     "Intro": [
       "spouse.Alex.intro.1",
@@ -67,7 +77,8 @@
     "ChoreWeights": {
       "WaterCrops": 1.5,
       "MakeBreakfast": 1.5,
-      "RepairFences": 0.5
+      "RepairFences": 0.5,
+      "RefillCrabPots": 1.5
     },
     "Intro": [
       "spouse.Elliott.intro.1",
@@ -99,7 +110,8 @@
     "ChoreWeights": {
       "BirthdayGift": 1.5,
       "WaterSlimes": 0.3,
-      "RepairFences": 0.3
+      "RepairFences": 0.3,
+      "ClearDebris": 0.3
     },
     "Intro": [
       "spouse.Haley.intro.1",
@@ -206,7 +218,8 @@
     "ChoreWeights": {
       "FeedAnimals": 2,
       "PetAnimals": 2,
-      "MakeBreakfast": 0.5
+      "MakeBreakfast": 0.5,
+      "CollectAnimalProducts": 1.5
     },
     "Intro": [
       "spouse.Shane.intro.1",

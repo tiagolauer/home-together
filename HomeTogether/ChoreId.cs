@@ -9,5 +9,8 @@ public enum ChoreId
     WaterSlimes,
     RepairFences,
     MakeBreakfast,
-    BirthdayGift
+    BirthdayGift,
+    CollectAnimalProducts,
+    ClearDebris,
+    RefillCrabPots
 }

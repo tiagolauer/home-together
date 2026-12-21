@@ -13,6 +13,9 @@ public static class ChoreCatalog
         new WaterSlimesChore(),
         new RepairFencesChore(),
         new MakeBreakfastChore(),
-        new BirthdayGiftChore()
+        new BirthdayGiftChore(),
+        new CollectAnimalProductsChore(),
+        new ClearDebrisChore(),
+        new RefillCrabPotsChore()
     };
 }

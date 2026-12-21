@@ -12,6 +12,9 @@ public static class SnapshotComparison
         yield return Check("RepairFences", before.DamagedFences > 0 && after.DamagedFences == 0, $"damaged {before.DamagedFences} -> {after.DamagedFences}");
         yield return Check("MakeBreakfast", after.FridgeItems == before.FridgeItems + 1, $"fridge {before.FridgeItems} -> {after.FridgeItems}");
         yield return Check("BirthdayGift", after.BirthdayNpcPoints > before.BirthdayNpcPoints, $"birthday npc points {before.BirthdayNpcPoints} -> {after.BirthdayNpcPoints}");
+        yield return Check("CollectAnimalProducts", before.UncollectedProducts > 0 && after.UncollectedProducts == 0 && after.ProductsInAnimalChests - before.ProductsInAnimalChests == before.UncollectedProducts, $"uncollected {before.UncollectedProducts} -> {after.UncollectedProducts}, in chests {before.ProductsInAnimalChests} -> {after.ProductsInAnimalChests}");
+        yield return Check("ClearDebris", before.FarmDebris > 0 && after.FarmDebris < before.FarmDebris, $"debris {before.FarmDebris} -> {after.FarmDebris}");
+        yield return Check("RefillCrabPots", before.UnbaitedCrabPots > 0 && after.UnbaitedCrabPots < before.UnbaitedCrabPots && after.BaitInChests < before.BaitInChests, $"unbaited pots {before.UnbaitedCrabPots} -> {after.UnbaitedCrabPots}, bait in chests {before.BaitInChests} -> {after.BaitInChests}");
         yield return Check("SpouseDialogue", after.SpouseTopDialogue != before.SpouseTopDialogue, $"top dialogue: {after.SpouseTopDialogue}");
     }
 
