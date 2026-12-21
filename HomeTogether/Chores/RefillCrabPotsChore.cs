@@ -7,6 +7,7 @@ namespace HomeTogether.Chores;
 public sealed class RefillCrabPotsChore : IChore
 {
     private const string CountToken = "count";
+    private const string BaitQualifiedId = "(O)685";
 
     public ChoreId Id => ChoreId.RefillCrabPots;
 
@@ -19,7 +20,7 @@ public sealed class RefillCrabPotsChore : IChore
         if (empty.Count == 0)
             return ChoreResult.Skipped("no crab pots need bait");
 
-        List<Chest> chests = FarmChests(context.Farm).ToList();
+        List<Chest> chests = FarmChests(context.Farm, context.Farmer).ToList();
         int baited = 0;
         foreach (CrabPot pot in empty)
         {
@@ -32,7 +33,7 @@ public sealed class RefillCrabPotsChore : IChore
         }
 
         if (baited == 0)
-            return ChoreResult.Skipped($"{empty.Count} crab pots need bait, but the farm chests have none");
+            return ChoreResult.Skipped($"{empty.Count} crab pots need bait, but the farm chests have no regular bait");
 
         return ChoreResult.Done(
             $"baited {baited} of {empty.Count} crab pots",
@@ -51,12 +52,12 @@ public sealed class RefillCrabPotsChore : IChore
         return pots;
     }
 
-    private static IEnumerable<Chest> FarmChests(Farm farm)
+    private static IEnumerable<Chest> FarmChests(Farm farm, Farmer farmer)
     {
         IEnumerable<GameLocation> locations = farm.buildings
             .Select(building => building.GetIndoors())
             .OfType<GameLocation>()
-            .Prepend(Utility.getHomeOfFarmer(Game1.player))
+            .Prepend(Utility.getHomeOfFarmer(farmer))
             .Prepend(farm);
 
         return locations.SelectMany(location => location.objects.Values.OfType<Chest>().Where(chest => chest.playerChest.Value));
@@ -66,7 +67,7 @@ public sealed class RefillCrabPotsChore : IChore
     {
         foreach (Chest chest in chests)
         {
-            Item? stack = chest.Items.FirstOrDefault(item => item?.Category == SObject.baitCategory);
+            Item? stack = chest.Items.FirstOrDefault(item => item?.QualifiedItemId == BaitQualifiedId);
             if (stack is null)
                 continue;
 

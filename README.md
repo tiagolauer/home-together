@@ -19,8 +19,8 @@ Vanilla spouses already do one random chore now and then. Home Together runs alo
 | MakeBreakfast | Leaves a breakfast dish in the fridge | The house has no kitchen yet, or the fridge is full |
 | BirthdayGift | Brings a present to the villager whose birthday is today (once per day) | No birthday, it is the spouse's own, you have not met them, or a present was already brought today |
 | CollectAnimalProducts *(off by default)* | Picks up eggs and other products from the coop floor, milks and shears the animals, and stores everything in a chest inside the same building | The building has no chest, the chest is full, or it has an Auto-Grabber |
-| ClearDebris *(off by default)* | Removes up to `DebrisPerDay` weeds, stones and twigs from the farm. You get no fiber or stone from them | Nothing to clear |
-| RefillCrabPots *(off by default)* | Puts bait in empty crab pots anywhere, using bait from chests on your farm | You have the Mariner profession, no pot is empty, or there is no bait in your farm chests |
+| ClearDebris *(off by default)* | Removes up to `DebrisPerDay` weeds, plain stones and twigs from the farm. Ore nodes, geodes and other special rocks are left alone. You get no fiber or stone from them | Nothing to clear |
+| RefillCrabPots *(off by default)* | Puts bait in empty crab pots anywhere, using regular Bait from chests on your farm (never Deluxe, Magic or targeted bait) | You have the Mariner profession, no pot is empty, or there is no regular Bait in your farm chests |
 
 The last three are off by default because they overlap with automation mods such as Automate, and they make the game easier. Turn them on in the config if you want them.
 

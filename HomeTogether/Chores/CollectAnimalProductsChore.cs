@@ -61,8 +61,12 @@ public sealed class CollectAnimalProductsChore : IChore
         int stored = 0;
         foreach ((Vector2 tile, SObject product) in products)
         {
+            product.IsSpawnedObject = false;
             if (chest.addItem(product) is not null)
+            {
+                product.IsSpawnedObject = true;
                 break;
+            }
 
             house.objects.Remove(tile);
             stored++;

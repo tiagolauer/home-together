@@ -146,12 +146,14 @@ public sealed class FarmSetup
 
     private static void PlaceExtraChoreState(Farm farm)
     {
-        foreach (AnimalHouse house in farm.buildings.Select(building => building.GetIndoors()).OfType<AnimalHouse>())
+        foreach (Building building in farm.buildings.Where(building => building.GetIndoors() is AnimalHouse))
         {
+            AnimalHouse house = (AnimalHouse)building.GetIndoors();
             if (!house.objects.Values.OfType<Chest>().Any())
                 PlaceAtFreeTile(house, new Chest(true));
 
-            PlaceAtFreeTile(house, SpawnedEgg());
+            if (building.buildingType.Value == "Coop" && !house.objects.Values.Any(item => item.IsSpawnedObject))
+                PlaceAtFreeTile(house, SpawnedEgg());
 
             foreach (FarmAnimal animal in house.animals.Values.Where(animal => animal.GetHarvestType() == StardewValley.GameData.FarmAnimals.FarmAnimalHarvestType.HarvestWithTool))
                 animal.currentProduce.Value = MilkItemId;

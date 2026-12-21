@@ -7,6 +7,8 @@ public sealed class ClearDebrisChore : IChore
 {
     private const string CountToken = "count";
 
+    private static readonly HashSet<string> FarmStoneQualifiedIds = new() { "(O)343", "(O)450" };
+
     public ChoreId Id => ChoreId.ClearDebris;
 
     public ChoreResult TryPerform(ChoreContext context)
@@ -33,5 +35,5 @@ public sealed class ClearDebrisChore : IChore
     }
 
     private static bool IsDebris(SObject item) =>
-        item.IsWeeds() || item.IsBreakableStone() || item.IsTwig();
+        item.IsWeeds() || item.IsTwig() || FarmStoneQualifiedIds.Contains(item.QualifiedItemId);
 }
