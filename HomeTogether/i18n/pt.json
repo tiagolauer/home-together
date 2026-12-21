@@ -12,8 +12,8 @@
   "hud.RefillCrabPots": "{{spouse}} colocou isca em {{count}} covos.",
 
   "dialogue.intro": "Acordei cedo hoje e {{chores}}.$h",
-  "dialogue.separator": ",",
-  "dialogue.and": "e",
+  "dialogue.separator": ", ",
+  "dialogue.and": " e ",
   "dialogue.more": "fiz mais umas coisinhas pela fazenda",
   "dialogue.WaterCrops": "reguei as plantações",
   "dialogue.FeedAnimals": "dei comida aos animais",

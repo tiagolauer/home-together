@@ -64,7 +64,7 @@ public sealed class ChoreMessages
 
         string separator = translations.Get(DialogueSeparatorKey).ToString();
         string and = translations.Get(DialogueAndKey).ToString();
-        string head = string.Join(separator + " ", parts.Take(parts.Count - 1));
-        return $"{head} {and} {parts[^1]}";
+        string head = string.Join(separator, parts.Take(parts.Count - 1));
+        return head + and + parts[^1];
     }
 }

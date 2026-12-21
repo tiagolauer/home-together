@@ -12,8 +12,8 @@
   "hud.RefillCrabPots": "{{spouse}} put bait in {{count}} crab pots.",
 
   "dialogue.intro": "I got up early today and {{chores}}.$h",
-  "dialogue.separator": ",",
-  "dialogue.and": "and",
+  "dialogue.separator": ", ",
+  "dialogue.and": " and ",
   "dialogue.more": "did a few more things around the farm",
   "dialogue.WaterCrops": "watered the crops",
   "dialogue.FeedAnimals": "fed the animals",
