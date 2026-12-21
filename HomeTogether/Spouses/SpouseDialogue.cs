@@ -46,7 +46,7 @@ public sealed class SpouseDialogue
     public void OnOneSecondUpdateTicked(object? sender, OneSecondUpdateTickedEventArgs e)
     {
         string? text = unsaidLine.Value;
-        if (text is null || !Context.IsWorldReady)
+        if (text is null || !Context.IsWorldReady || Game1.activeClickableMenu is DialogueBox)
             return;
 
         NPC? spouse = Game1.player.getSpouse();
@@ -58,7 +58,7 @@ public sealed class SpouseDialogue
 
     public void OnMenuChanged(object? sender, MenuChangedEventArgs e)
     {
-        if (e.OldMenu is DialogueBox { characterDialogue.TranslationKey: string key } && key == LineTranslationKey)
+        if (ShowsTheLine(e.NewMenu) || ShowsTheLine(e.OldMenu))
             unsaidLine.Value = null;
     }
 
@@ -83,6 +83,9 @@ public sealed class SpouseDialogue
         spouse.shouldSayMarriageDialogue.Value = true;
         spouse.currentMarriageDialogue.Insert(FirstToSay, new MarriageDialogueReference(Name, ChoreLineKey, false, text));
     }
+
+    private bool ShowsTheLine(IClickableMenu? menu) =>
+        menu is DialogueBox { characterDialogue.TranslationKey: string key } && key == LineTranslationKey;
 
     private bool IsWaitingToBeSaid(NPC spouse) =>
         spouse.currentMarriageDialogue.Any(IsChoreLine)
