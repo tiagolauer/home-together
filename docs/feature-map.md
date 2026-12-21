@@ -12,7 +12,8 @@ Update this file in the same commit whenever a chore, setting, message, command 
 
 | Feature | How to reach it | Code |
 |---|---|---|
-| Daily chore run | Start a new day as the host, married, enough hearts, spouse at home | `HomeTogether/ModEntry.cs` (`OnDayStarted`) |
+| Daily chore run | Start a new day; the host runs it for every online player married to an NPC, with enough hearts and the spouse at home | `HomeTogether/ModEntry.cs` (`OnDayStarted`, `RunDayFor`) |
+| Farmhand report | The host sends each farmhand the chores done; the farmhand builds the line and corner messages locally | `ModEntry.SendReport`, `ModEntry.OnModMessageReceived`, `HomeTogether/ChoreReportMessage.cs` |
 | Eligibility (married, hearts, spouse at home) | Automatic before any run | `HomeTogether/ChoreContextFactory.cs` |
 | Chore order, chances and daily limit | Automatic on each run | `HomeTogether/ChoreRunner.cs` (`RunDay`) |
 | Spouse line about the chores | Talk to the spouse that day | `HomeTogether/ModEntry.cs` (`Report`), `HomeTogether/ChoreMessages.cs` (`DialogueFor`) |

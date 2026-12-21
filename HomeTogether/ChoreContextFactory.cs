@@ -6,10 +6,10 @@ namespace HomeTogether;
 public static class ChoreContextFactory
 {
     private const double DailyRandomSeed = 7312;
+    private const long FarmhandSeedModulo = 1_000_003;
 
-    public static Result<ChoreContext> Create(ModConfig config)
+    public static Result<ChoreContext> Create(ModConfig config, Farmer farmer)
     {
-        Farmer farmer = Game1.player;
         if (!farmer.isMarriedOrRoommates())
             return Result<ChoreContext>.Fail("the player is not married and has no roommate");
 
@@ -24,6 +24,9 @@ public static class ChoreContextFactory
         if (spouse.currentLocation is not FarmHouse and not Farm)
             return Result<ChoreContext>.Fail($"{spouse.Name} is away ({spouse.currentLocation?.Name ?? "no location"})");
 
-        return Result<ChoreContext>.Ok(new ChoreContext(farmer, spouse, Game1.getFarm(), Utility.CreateDaySaveRandom(DailyRandomSeed), config));
+        return Result<ChoreContext>.Ok(new ChoreContext(farmer, spouse, Game1.getFarm(), Utility.CreateDaySaveRandom(DailyRandomSeed, SeedFor(farmer)), config));
     }
+
+    private static double SeedFor(Farmer farmer) =>
+        farmer.IsMainPlayer ? 0 : farmer.UniqueMultiplayerID % FarmhandSeedModulo;
 }

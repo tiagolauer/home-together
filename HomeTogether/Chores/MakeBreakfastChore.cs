@@ -7,7 +7,8 @@ namespace HomeTogether.Chores;
 public sealed class MakeBreakfastChore : IChore
 {
     private const int KitchenUpgradeLevel = 1;
-    private const string DishToken = "dish";
+    public const string DishToken = "dish";
+    public const string DishItemIdToken = "dishItemId";
 
     private static readonly string[] BreakfastItemIds =
     {
@@ -40,6 +41,6 @@ public sealed class MakeBreakfastChore : IChore
 
         return ChoreResult.Done(
             $"left {itemId} in the fridge",
-            new Dictionary<string, string> { [DishToken] = dishName });
+            new Dictionary<string, string> { [DishToken] = dishName, [DishItemIdToken] = itemId });
     }
 }
