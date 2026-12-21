@@ -47,6 +47,7 @@ public sealed class ConfigMenu
         api.AddNumberOption(manifest, () => current().MinHearts, value => current().MinHearts = value, () => T("config.min-hearts"), () => T("config.min-hearts.tooltip"), 0, MaxHearts);
         api.AddNumberOption(manifest, () => current().MaxChoresPerDay, value => current().MaxChoresPerDay = value, () => T("config.max-chores"), () => T("config.max-chores.tooltip"), 1, Enum.GetValues<ChoreId>().Length);
         api.AddBoolOption(manifest, () => current().SpouseDialogue, value => current().SpouseDialogue = value, () => T("config.spouse-dialogue"), () => T("config.spouse-dialogue.tooltip"));
+        api.AddBoolOption(manifest, () => current().SpousePreferences, value => current().SpousePreferences = value, () => T("config.spouse-preferences"), () => T("config.spouse-preferences.tooltip"));
         api.AddBoolOption(manifest, () => current().ShowHudMessages, value => current().ShowHudMessages = value, () => T("config.hud-messages"), () => T("config.hud-messages.tooltip"));
         api.AddNumberOption(manifest, () => current().BirthdayGiftFriendship, value => current().BirthdayGiftFriendship = value, () => T("config.birthday-friendship"), () => T("config.birthday-friendship.tooltip"), 0, MaxFriendshipBonus, FriendshipStep);
     }

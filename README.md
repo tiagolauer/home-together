@@ -21,6 +21,12 @@ Vanilla spouses already do one random chore now and then. Home Together runs alo
 
 Your spouse only helps when they are home (in the farmhouse or on the farm) and you have at least `MinHearts` hearts with them.
 
+## Spouse personalities
+
+Each vanilla spouse has their own way of helping. Leah waters the crops more often, Maru loves fixing fences, Shane is always with the animals, and Krobus takes care of the slimes. They also tell you about it in their own words.
+
+A preference multiplies the chance you set: `chance = DailyChance × weight`, capped at 100%. A weight of `1` changes nothing and `0` means that spouse never does the chore. Turn `SpousePreferences` off to use only your chances.
+
 ## Configuration
 
 Edit `config.json` (created on first launch), or use [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) if you have it installed.
@@ -30,12 +36,48 @@ Edit `config.json` (created on first launch), or use [Generic Mod Config Menu](h
 | `MinHearts` | 10 | Hearts with your spouse needed for any chore |
 | `MaxChoresPerDay` | 3 | Chores done per day, at most |
 | `SpouseDialogue` | true | Your spouse tells you what they did the first time you talk that day |
+| `SpousePreferences` | true | Each spouse leans toward some chores and away from others |
 | `ShowHudMessages` | false | Also show a corner message for each chore |
 | `BirthdayGiftFriendship` | 80 | Friendship points the birthday villager gains |
 | `Chores.<Chore>.Enabled` | true | Turn a chore on or off |
 | `Chores.<Chore>.DailyChance` | varies | Chance from 0 to 1 that the chore is tried each morning |
 
 Chores are tried in a random order that is fixed for each day and save, so reloading a day gives the same result.
+
+## For content pack authors
+
+Spouse preferences and lines live in the asset `Mods/Alaska.HomeTogether/Spouses`, so [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) can edit them. Use it to give a custom spouse (or a vanilla one) their own personality:
+
+```json
+{
+  "Format": "2.0.0",
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Mods/Alaska.HomeTogether/Spouses",
+      "Entries": {
+        "MyCustomSpouse": {
+          "ChoreWeights": { "WaterCrops": 2, "RepairFences": 0 },
+          "Intro": [ "Morning! I {{chores}}.$h" ],
+          "Chores": {
+            "WaterCrops": [ "watered every last crop", "gave the crops a drink" ]
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+- The key is the NPC's internal name. The `Default` entry is used for anything a spouse leaves out, field by field and chore by chore.
+- `ChoreWeights`: chore name to weight. Missing chores use `1`.
+- `Intro`: whole lines; one is picked at random. `{{chores}}` becomes the list of chores done. Portrait commands like `$h` go here, at the end.
+- `Chores`: chore name to one or more short past-tense phrases that fit inside the intro. `MakeBreakfast` can use `{{dish}}` and `BirthdayGift` can use `{{npc}}`.
+- Chore names: `WaterCrops`, `FeedAnimals`, `PetAnimals`, `FillPetBowl`, `WaterSlimes`, `RepairFences`, `MakeBreakfast`, `BirthdayGift`.
+- Conditions such as hearts, season or weather go in Content Patcher's `When`.
+- Mistakes (an unknown chore, a negative weight) show as a warning in the SMAPI log, and the default is used instead.
+
+The asset is read once each morning, so conditional edits take effect the next day.
 
 ## Console command
 

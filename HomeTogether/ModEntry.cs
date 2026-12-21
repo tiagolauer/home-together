@@ -1,4 +1,5 @@
 using HomeTogether.Integrations;
+using HomeTogether.Spouses;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -15,12 +16,17 @@ public sealed class ModEntry : Mod
     private ModConfig config = new();
     private ChoreRunner? runner;
     private ChoreMessages? messages;
+    private SpouseProfileResolver? profiles;
 
     public override void Entry(IModHelper helper)
     {
         config = helper.ReadConfig<ModConfig>();
         runner = new ChoreRunner(ChoreCatalog.All, Monitor);
         messages = new ChoreMessages(helper.Translation);
+
+        SpouseProfileAsset profileAsset = new(helper, Monitor, ModManifest);
+        profiles = new SpouseProfileResolver(profileAsset.Name, Monitor);
+        helper.Events.Content.AssetRequested += profileAsset.OnAssetRequested;
 
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.DayStarted += OnDayStarted;
@@ -38,7 +44,7 @@ public sealed class ModEntry : Mod
 
     private void OnDayStarted(object? sender, DayStartedEventArgs e)
     {
-        if (runner is null || !Context.IsMainPlayer)
+        if (runner is null || profiles is null || !Context.IsMainPlayer)
             return;
 
         Result<ChoreContext> context = ChoreContextFactory.Create(config);
@@ -48,12 +54,13 @@ public sealed class ModEntry : Mod
             return;
         }
 
-        Report(runner.RunDay(context.Value), context.Value.Spouse);
+        SpouseProfile profile = profiles.Resolve(context.Value.Spouse);
+        Report(runner.RunDay(context.Value, profile), context.Value, profile);
     }
 
     private void OnRunCommand(string command, string[] args)
     {
-        if (runner is null)
+        if (runner is null || profiles is null)
             return;
 
         if (!Context.IsWorldReady || !Context.IsMainPlayer)
@@ -78,7 +85,7 @@ public sealed class ModEntry : Mod
 
         IReadOnlyList<CompletedChore> completed = runner.RunForced(context.Value, selection.Value);
         Monitor.Log($"{completed.Count} of {selection.Value.Count} chores done.", LogLevel.Info);
-        Report(completed, context.Value.Spouse);
+        Report(completed, context.Value, profiles.Resolve(context.Value.Spouse));
     }
 
     private static Result<IReadOnlyList<ChoreId>> ParseSelection(string[] args)
@@ -92,13 +99,14 @@ public sealed class ModEntry : Mod
         return Result<IReadOnlyList<ChoreId>>.Fail($"Unknown chore '{args[0]}'.\n\n{RunCommandHelp}");
     }
 
-    private void Report(IReadOnlyList<CompletedChore> completed, NPC spouse)
+    private void Report(IReadOnlyList<CompletedChore> completed, ChoreContext context, SpouseProfile profile)
     {
         if (messages is null || completed.Count == 0)
             return;
 
+        NPC spouse = context.Spouse;
         if (config.SpouseDialogue)
-            spouse.CurrentDialogue.Push(new Dialogue(spouse, null, messages.DialogueFor(completed)));
+            spouse.CurrentDialogue.Push(new Dialogue(spouse, null, messages.DialogueFor(completed, profile, context.Random)));
 
         if (!config.ShowHudMessages)
             return;

@@ -8,6 +8,8 @@ public sealed class ModConfig
 
     public bool SpouseDialogue { get; set; } = true;
 
+    public bool SpousePreferences { get; set; } = true;
+
     public bool ShowHudMessages { get; set; }
 
     public int BirthdayGiftFriendship { get; set; } = 80;
