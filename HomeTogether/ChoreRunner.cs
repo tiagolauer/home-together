@@ -1,9 +1,13 @@
+using HomeTogether.Spouses;
 using StardewModdingAPI;
 
 namespace HomeTogether;
 
 public sealed class ChoreRunner
 {
+    private const double MinChance = 0;
+    private const double MaxChance = 1;
+
     private readonly IReadOnlyList<IChore> chores;
     private readonly IMonitor monitor;
 
@@ -13,7 +17,7 @@ public sealed class ChoreRunner
         this.monitor = monitor;
     }
 
-    public IReadOnlyList<CompletedChore> RunDay(ChoreContext context)
+    public IReadOnlyList<CompletedChore> RunDay(ChoreContext context, SpouseProfile profile)
     {
         List<CompletedChore> completed = new();
 
@@ -26,7 +30,7 @@ public sealed class ChoreRunner
             if (!settings.Enabled)
                 continue;
 
-            if (context.Random.NextDouble() >= settings.DailyChance)
+            if (context.Random.NextDouble() >= ChanceFor(chore.Id, settings, context.Config, profile))
                 continue;
 
             ChoreResult result = Execute(chore, context);
@@ -49,6 +53,14 @@ public sealed class ChoreRunner
         }
 
         return completed;
+    }
+
+    private static double ChanceFor(ChoreId id, ChoreSettings settings, ModConfig config, SpouseProfile profile)
+    {
+        if (!config.SpousePreferences)
+            return settings.DailyChance;
+
+        return Math.Clamp(settings.DailyChance * profile.WeightFor(id), MinChance, MaxChance);
     }
 
     private ChoreResult Execute(IChore chore, ChoreContext context)

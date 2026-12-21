@@ -1,0 +1,240 @@
+{
+  "Default": {
+    "ChoreWeights": {},
+    "Intro": [
+      "dialogue.intro"
+    ],
+    "Chores": {
+      "WaterCrops": [
+        "dialogue.WaterCrops"
+      ],
+      "FeedAnimals": [
+        "dialogue.FeedAnimals"
+      ],
+      "PetAnimals": [
+        "dialogue.PetAnimals"
+      ],
+      "FillPetBowl": [
+        "dialogue.FillPetBowl"
+      ],
+      "WaterSlimes": [
+        "dialogue.WaterSlimes"
+      ],
+      "RepairFences": [
+        "dialogue.RepairFences"
+      ],
+      "MakeBreakfast": [
+        "dialogue.MakeBreakfast"
+      ],
+      "BirthdayGift": [
+        "dialogue.BirthdayGift"
+      ]
+    }
+  },
+  "Abigail": {
+    "ChoreWeights": {
+      "WaterSlimes": 2,
+      "RepairFences": 0.5,
+      "MakeBreakfast": 0.5
+    },
+    "Intro": [
+      "spouse.Abigail.intro.1",
+      "spouse.Abigail.intro.2"
+    ],
+    "Chores": {
+      "WaterSlimes": [
+        "spouse.Abigail.chore.WaterSlimes"
+      ]
+    }
+  },
+  "Alex": {
+    "ChoreWeights": {
+      "FeedAnimals": 1.5,
+      "RepairFences": 1.5,
+      "FillPetBowl": 1.5
+    },
+    "Intro": [
+      "spouse.Alex.intro.1",
+      "spouse.Alex.intro.2"
+    ],
+    "Chores": {
+      "FeedAnimals": [
+        "spouse.Alex.chore.FeedAnimals"
+      ]
+    }
+  },
+  "Elliott": {
+    "ChoreWeights": {
+      "WaterCrops": 1.5,
+      "MakeBreakfast": 1.5,
+      "RepairFences": 0.5
+    },
+    "Intro": [
+      "spouse.Elliott.intro.1",
+      "spouse.Elliott.intro.2"
+    ],
+    "Chores": {
+      "WaterCrops": [
+        "spouse.Elliott.chore.WaterCrops"
+      ]
+    }
+  },
+  "Emily": {
+    "ChoreWeights": {
+      "PetAnimals": 1.5,
+      "MakeBreakfast": 1.5,
+      "BirthdayGift": 1.5
+    },
+    "Intro": [
+      "spouse.Emily.intro.1",
+      "spouse.Emily.intro.2"
+    ],
+    "Chores": {
+      "PetAnimals": [
+        "spouse.Emily.chore.PetAnimals"
+      ]
+    }
+  },
+  "Haley": {
+    "ChoreWeights": {
+      "BirthdayGift": 1.5,
+      "WaterSlimes": 0.3,
+      "RepairFences": 0.3
+    },
+    "Intro": [
+      "spouse.Haley.intro.1",
+      "spouse.Haley.intro.2"
+    ],
+    "Chores": {}
+  },
+  "Harvey": {
+    "ChoreWeights": {
+      "MakeBreakfast": 1.5,
+      "BirthdayGift": 1.5,
+      "RepairFences": 0.3
+    },
+    "Intro": [
+      "spouse.Harvey.intro.1",
+      "spouse.Harvey.intro.2"
+    ],
+    "Chores": {
+      "MakeBreakfast": [
+        "spouse.Harvey.chore.MakeBreakfast"
+      ]
+    }
+  },
+  "Leah": {
+    "ChoreWeights": {
+      "WaterCrops": 2,
+      "RepairFences": 1.5,
+      "WaterSlimes": 0.5
+    },
+    "Intro": [
+      "spouse.Leah.intro.1",
+      "spouse.Leah.intro.2"
+    ],
+    "Chores": {
+      "WaterCrops": [
+        "spouse.Leah.chore.WaterCrops"
+      ],
+      "RepairFences": [
+        "spouse.Leah.chore.RepairFences"
+      ]
+    }
+  },
+  "Maru": {
+    "ChoreWeights": {
+      "RepairFences": 2,
+      "WaterSlimes": 1.5,
+      "PetAnimals": 0.5
+    },
+    "Intro": [
+      "spouse.Maru.intro.1",
+      "spouse.Maru.intro.2"
+    ],
+    "Chores": {
+      "RepairFences": [
+        "spouse.Maru.chore.RepairFences"
+      ]
+    }
+  },
+  "Penny": {
+    "ChoreWeights": {
+      "BirthdayGift": 2,
+      "MakeBreakfast": 1.5,
+      "WaterSlimes": 0.5
+    },
+    "Intro": [
+      "spouse.Penny.intro.1",
+      "spouse.Penny.intro.2"
+    ],
+    "Chores": {
+      "BirthdayGift": [
+        "spouse.Penny.chore.BirthdayGift"
+      ]
+    }
+  },
+  "Sam": {
+    "ChoreWeights": {
+      "BirthdayGift": 1.5,
+      "RepairFences": 1.2,
+      "MakeBreakfast": 0.5
+    },
+    "Intro": [
+      "spouse.Sam.intro.1",
+      "spouse.Sam.intro.2"
+    ],
+    "Chores": {}
+  },
+  "Sebastian": {
+    "ChoreWeights": {
+      "WaterSlimes": 1.5,
+      "WaterCrops": 0.5,
+      "BirthdayGift": 0.5
+    },
+    "Intro": [
+      "spouse.Sebastian.intro.1",
+      "spouse.Sebastian.intro.2"
+    ],
+    "Chores": {
+      "WaterSlimes": [
+        "spouse.Sebastian.chore.WaterSlimes"
+      ]
+    }
+  },
+  "Shane": {
+    "ChoreWeights": {
+      "FeedAnimals": 2,
+      "PetAnimals": 2,
+      "MakeBreakfast": 0.5
+    },
+    "Intro": [
+      "spouse.Shane.intro.1",
+      "spouse.Shane.intro.2"
+    ],
+    "Chores": {
+      "FeedAnimals": [
+        "spouse.Shane.chore.FeedAnimals"
+      ],
+      "PetAnimals": [
+        "spouse.Shane.chore.PetAnimals"
+      ]
+    }
+  },
+  "Krobus": {
+    "ChoreWeights": {
+      "WaterSlimes": 2,
+      "MakeBreakfast": 0.5,
+      "BirthdayGift": 0.3
+    },
+    "Intro": [
+      "spouse.Krobus.intro.1",
+      "spouse.Krobus.intro.2"
+    ],
+    "Chores": {
+      "WaterSlimes": [
+        "spouse.Krobus.chore.WaterSlimes"
+      ]
+    }
+  }
+}
