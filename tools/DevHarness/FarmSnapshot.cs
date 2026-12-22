@@ -37,7 +37,7 @@ public sealed record FarmSnapshot(
         FarmHouse home = Utility.getHomeOfFarmer(player);
         List<GameLocation> indoors = farm.buildings.Select(building => building.GetIndoors()).OfType<GameLocation>().ToList();
         List<FarmAnimal> animals = farm.animals.Values.Concat(indoors.SelectMany(location => location.animals.Values)).ToList();
-        NPC? spouse = player.getSpouse();
+        NPC? spouse = HarnessSpouses.Of(player).FirstOrDefault();
 
         return new FarmSnapshot(
             DryCrops: CropLocations(farm, home).Sum(CountDryCrops),

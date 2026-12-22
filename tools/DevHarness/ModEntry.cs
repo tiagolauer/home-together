@@ -18,6 +18,9 @@ public sealed class ModEntry : Mod
     private const int TalkDelayMs = 1500;
     private const string RequestedChoreKey = "Alaska.HomeTogether/RequestedChore";
     private const string RequestedForDayKey = "Alaska.HomeTogether/RequestedForDay";
+    private const string RequestedSpouseKey = "Alaska.HomeTogether/RequestedSpouse";
+    private const int SpouseArgument = 0;
+    private const int RequestSpouseArgument = 1;
     private static readonly Vector2 AwayTile = new(30, 60);
 
     private FarmSnapshot? before;
@@ -47,7 +50,9 @@ public sealed class ModEntry : Mod
             ["htdev_talk"] = OnTalk,
             ["htdev_say"] = OnSay,
             ["htdev_request"] = OnRequest,
-            ["htdev_daystart"] = OnDayStart
+            ["htdev_daystart"] = OnDayStart,
+            ["htdev_marry"] = OnMarry,
+            ["htdev_spouses"] = OnSpouses
         };
 
         foreach ((string name, Action<string, string[]> handler) in handlers)
@@ -76,6 +81,31 @@ public sealed class ModEntry : Mod
             return;
 
         Compare(before, "day start");
+        LogSpouses();
+    }
+
+    private void LogSpouses()
+    {
+        foreach (NPC spouse in HarnessSpouses.Of(Game1.player))
+            Monitor.Log($"SPOUSE {HarnessSpouses.Describe(spouse)}", LogLevel.Info);
+    }
+
+    private void OnSpouses(string command, string[] args)
+    {
+        if (Context.IsWorldReady)
+            LogSpouses();
+    }
+
+    private void OnMarry(string command, string[] args)
+    {
+        if (!Context.IsWorldReady || args.Length == 0)
+        {
+            Monitor.Log("Usage: htdev_marry <npc>  (adds a married spouse; the main spouse stays the same)", LogLevel.Info);
+            return;
+        }
+
+        FarmSetup.AddSpouse(Game1.player, args[0]);
+        Monitor.Log($"{args[0]} is now also married to {Game1.player.Name}. Main spouse: {Game1.player.spouse}.", LogLevel.Info);
     }
 
     private void OnOneSecondUpdateTicked(object? sender, OneSecondUpdateTickedEventArgs e)
@@ -170,7 +200,7 @@ public sealed class ModEntry : Mod
 
     private void OnAway(string command, string[] args)
     {
-        NPC? spouse = Context.IsWorldReady ? Game1.player.getSpouse() : null;
+        NPC? spouse = Context.IsWorldReady ? HarnessSpouses.Pick(Game1.player, args, SpouseArgument) : null;
         if (spouse is null)
             return;
 
@@ -180,7 +210,7 @@ public sealed class ModEntry : Mod
 
     private void OnHome(string command, string[] args)
     {
-        NPC? spouse = Context.IsWorldReady ? Game1.player.getSpouse() : null;
+        NPC? spouse = Context.IsWorldReady ? HarnessSpouses.Pick(Game1.player, args, SpouseArgument) : null;
         if (spouse is null)
             return;
 
@@ -192,7 +222,7 @@ public sealed class ModEntry : Mod
 
     private void OnSay(string command, string[] args)
     {
-        NPC? spouse = Context.IsWorldReady ? Game1.player.getSpouse() : null;
+        NPC? spouse = Context.IsWorldReady ? HarnessSpouses.Pick(Game1.player, args, SpouseArgument) : null;
         if (spouse?.currentLocation is null || (spouse.CurrentDialogue.Count == 0 && spouse.currentMarriageDialogue.Count == 0))
         {
             Monitor.Log("The spouse has nothing queued to say.", LogLevel.Info);
@@ -206,18 +236,23 @@ public sealed class ModEntry : Mod
     {
         if (!Context.IsWorldReady || args.Length == 0)
         {
-            Monitor.Log("Usage: htdev_request <chore>", LogLevel.Info);
+            Monitor.Log("Usage: htdev_request <chore> [spouse]  (without a spouse, stores it the 2.1 way, which belongs to the main spouse)", LogLevel.Info);
             return;
         }
 
         Game1.player.modData[RequestedChoreKey] = args[0];
         Game1.player.modData[RequestedForDayKey] = (Game1.Date.TotalDays + 1).ToString();
-        Monitor.Log($"Stored a request for {args[0]} tomorrow. Run htdev_newday next.", LogLevel.Info);
+        if (args.Length > RequestSpouseArgument)
+            Game1.player.modData[RequestedSpouseKey] = args[RequestSpouseArgument];
+        else
+            Game1.player.modData.Remove(RequestedSpouseKey);
+
+        Monitor.Log($"Stored a request for {args[0]} tomorrow{(args.Length > RequestSpouseArgument ? $" asked to {args[RequestSpouseArgument]}" : string.Empty)}. Run htdev_newday next.", LogLevel.Info);
     }
 
     private void OnTalk(string command, string[] args)
     {
-        NPC? spouse = Context.IsWorldReady ? Game1.player.getSpouse() : null;
+        NPC? spouse = Context.IsWorldReady ? HarnessSpouses.Pick(Game1.player, args, SpouseArgument) : null;
         if (spouse?.currentLocation is null)
             return;
 
