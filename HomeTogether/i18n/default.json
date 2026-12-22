@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "Also show a message in the corner of the screen for each chore.",
   "config.spouse-preferences": "Spouse preferences",
   "config.spouse-preferences.tooltip": "Each spouse leans toward some chores and away from others. Turn off to use only the chances below.",
+  "config.all-spouses": "All spouses help",
+  "config.all-spouses.tooltip": "With a multi-spouse mod, every spouse at home can do chores, still within the daily limit. Off: only your main spouse helps.",
   "config.birthday-friendship": "Birthday gift friendship",
   "config.birthday-friendship.tooltip": "Friendship points the villager gains when your spouse brings a birthday present.",
   "config.chore.WaterCrops": "Water the crops",

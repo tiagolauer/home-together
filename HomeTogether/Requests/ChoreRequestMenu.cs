@@ -27,7 +27,7 @@ public sealed class ChoreRequestMenu
 
     public void Open(NPC spouse)
     {
-        ChoreRequestStore.MarkAsked(Game1.player);
+        ChoreRequestStore.MarkAsked(Game1.player, spouse);
         ShowPage(spouse, 0);
     }
 
@@ -60,6 +60,12 @@ public sealed class ChoreRequestMenu
             return;
         }
 
+        if (answer == NotNowAnswer)
+        {
+            ChoreRequestStore.StopAskingToday(farmer);
+            return;
+        }
+
         if (!Enum.TryParse(answer, out ChoreId id))
             return;
 
@@ -68,7 +74,7 @@ public sealed class ChoreRequestMenu
         monitor.Log($"Asked {spouse.Name} to do {id} tomorrow: {(accepted ? "accepted" : "refused")}.", LogLevel.Debug);
 
         if (accepted)
-            ChoreRequestStore.SaveForTomorrow(farmer, id);
+            ChoreRequestStore.Accept(farmer, id, spouse);
 
         string line = (accepted ? profile.PickAccept(Game1.random) : profile.PickRefuse(Game1.random))
             ?? T(accepted ? "request.accept" : "request.refuse");

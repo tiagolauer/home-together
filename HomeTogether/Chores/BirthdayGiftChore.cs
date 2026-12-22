@@ -10,6 +10,8 @@ public sealed class BirthdayGiftChore : IChore
 
     public ChoreId Id => ChoreId.BirthdayGift;
 
+    public bool CanBeDoneBy(NPC spouse) => Utility.getTodaysBirthdayNPC()?.Name != spouse.Name;
+
     public ChoreResult TryPerform(ChoreContext context)
     {
         if (!context.Farmer.IsMainPlayer)
@@ -23,7 +25,7 @@ public sealed class BirthdayGiftChore : IChore
         if (birthdayNpc is null)
             return ChoreResult.Skipped("nobody has a birthday today");
 
-        if (birthdayNpc.Name == context.Spouse.Name)
+        if (!CanBeDoneBy(context.Spouse))
             return ChoreResult.Skipped("it is the spouse's own birthday");
 
         if (!context.Farmer.friendshipData.ContainsKey(birthdayNpc.Name))

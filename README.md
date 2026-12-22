@@ -44,8 +44,9 @@ Edit `config.json` (created on first launch), or use [Generic Mod Config Menu](h
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `MinHearts` | 10 | Hearts with your spouse needed for any chore |
-| `MaxChoresPerDay` | 3 | Chores done per day, at most |
+| `MinHearts` | 10 | Hearts with a spouse needed before that spouse does any chore |
+| `MaxChoresPerDay` | 3 | Chores done per day, at most, by the whole household |
+| `AllSpousesHelp` | true | With a multi-spouse mod, every spouse at home can do chores. Off: only your main spouse helps |
 | `SpouseDialogue` | true | Your spouse tells you what they did the first time you talk that day |
 | `SpousePreferences` | true | Each spouse leans toward some chores and away from others |
 | `AllowRequests` | true | After talking to your spouse, ask them to do one chore the next morning |
@@ -104,7 +105,7 @@ To fix or add a translation, copy `i18n/default.json` to `i18n/<language code>.j
 
 `hometogether_run [all|<chore>]` runs chores right away, ignoring chances and the daily limit. Useful for testing your setup.
 
-`hometogether_ask` opens the ask-for-help question right away, without talking to your spouse.
+`hometogether_ask [<spouse>]` opens the ask-for-help question right away, without talking to your spouse. Without a name it asks your main spouse.
 
 ## Compatibility
 
@@ -112,6 +113,7 @@ To fix or add a translation, copy `i18n/default.json` to `i18n/<language code>.j
 - No Harmony patches.
 - Multiplayer: every online player married to an NPC gets help from their own spouse. The host runs the chores and each player sees their spouse's line and corner messages in their own language, so every player needs the mod. Farm-wide chores (watering, animals, fences...) are shared: whichever spouse gets there first does them. Birthday presents are only brought by the host's spouse, because friendship belongs to each player's own game. Each player asks their own spouse for help. The question follows each player's own settings, but the host's settings (such as `MinHearts` and `MaxChoresPerDay`) decide which chores actually run. Split-screen has not been tested.
 - Generic Mod Config Menu is optional.
+- Multi-spouse mods (tested with PolyamorySweet 1.6.1): every spouse who is at home with enough hearts can help, and each one tells you what they did. The daily limit is for the whole household, so more spouses share the same number of chores. Your main spouse is the one the game treats as your spouse (with PolyamorySweet, the primary one). Turn `AllSpousesHelp` off to have only the main spouse help, as in 2.1. You can ask any of them for help: after a refusal you can ask another spouse, but once a request is accepted, or you answer "Not now", nobody asks again that day. A request waits while the asked spouse is away and is dropped if they can no longer help. The game's own spouse chores (such as watering or feeding the pet) still happen as usual and may overlap with these.
 
 ## Build
 

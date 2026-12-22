@@ -217,11 +217,16 @@ public sealed class FarmSetup
 
     private static void Marry(Farmer player, string spouseName)
     {
+        AddSpouse(player, spouseName);
+        player.spouse = spouseName;
+    }
+
+    public static void AddSpouse(Farmer player, string spouseName)
+    {
         Friendship friendship = FriendshipWith(player, spouseName);
         friendship.Points = MarriedFriendshipPoints;
         friendship.Status = FriendshipStatus.Married;
         friendship.WeddingDate = WorldDate.Now();
-        player.spouse = spouseName;
     }
 
     private static void Meet(Farmer player, string npcName)

@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "Her iş için ekranın köşesinde de bir mesaj gösterir.",
   "config.spouse-preferences": "Eş tercihleri",
   "config.spouse-preferences.tooltip": "Her eş bazı işlere daha yatkındır, bazılarından kaçınır. Yalnızca aşağıdaki olasılıkları kullanmak için kapat.",
+  "config.all-spouses": "Tüm eşler yardım eder",
+  "config.all-spouses.tooltip": "Çoklu eş modu ile evdeki her eş, günlük sınırı aşmadan iş yapabilir. Kapalı: yalnızca ana eşin yardım eder.",
   "config.birthday-friendship": "Doğum günü dostluğu",
   "config.birthday-friendship.tooltip": "Eşin doğum günü hediyesi götürdüğünde köylünün kazandığı dostluk puanı.",
   "config.chore.WaterCrops": "Ekinleri sula",

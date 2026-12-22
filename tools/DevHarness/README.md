@@ -16,11 +16,13 @@ It prepares a save for testing (marriage at 14 hearts, coop, barn, slime hutch, 
 | `htdev_newday` | Sends the player to bed and sleeps; the pet bowl and slime water the game fills overnight are emptied again, then the DayStarted run is compared automatically |
 | `htdev_check [chore]` | Resets the farm state, runs `hometogether_run` and compares |
 | `htdev_dirty` | Resets the farm state only |
-| `htdev_away` / `htdev_home` | Moves the spouse to town or back home |
-| `htdev_say` | Talks to the spouse through the game's own conversation, so the queued line shows as it would for a player |
-| `htdev_talk` | Walks to the spouse and talks |
+| `htdev_marry <npc>` | Marries one more NPC, for multi-spouse tests; the main spouse stays the same |
+| `htdev_spouses` | Prints every spouse's place, marriage queue and top line (also printed after each day start) |
+| `htdev_away [spouse]` / `htdev_home [spouse]` | Moves a spouse (the main one by default) to town or back home |
+| `htdev_say [spouse]` | Talks to a spouse through the game's own conversation, so the queued line shows as it would for a player |
+| `htdev_talk [spouse]` | Walks to a spouse and talks |
 | `htdev_daystart` | Host only: runs Home Together's day start again for every online farmer, so a farmhand gets a real chore report without a new day |
-| `htdev_request <chore>` | Stores a request for that chore tomorrow, as if the spouse had accepted |
+| `htdev_request <chore> [spouse]` | Stores a request for that chore tomorrow, as if that spouse had accepted; without a spouse it is stored the 2.1 way, which belongs to the main spouse |
 | `htdev_report` | Prints the current state |
 
 For a real-day test, set every `DailyChance` to `1`, turn on the chores that are off by default (`CollectAnimalProducts`, `ClearDebris`, `RefillCrabPots`) and set `MaxChoresPerDay` to `11` in Home Together's config first.

@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "Mostra anche un messaggio nell'angolo dello schermo per ogni faccenda.",
   "config.spouse-preferences": "Preferenze del coniuge",
   "config.spouse-preferences.tooltip": "Ogni coniuge preferisce alcune faccende e ne evita altre. Disattiva per usare solo le probabilità qui sotto.",
+  "config.all-spouses": "Aiutano tutti i coniugi",
+  "config.all-spouses.tooltip": "Con una mod per più coniugi, ogni coniuge in casa può fare faccende, entro il limite giornaliero. Disattivato: aiuta solo il coniuge principale.",
   "config.birthday-friendship": "Amicizia al compleanno",
   "config.birthday-friendship.tooltip": "Punti amicizia che l'abitante guadagna quando il coniuge gli porta un regalo di compleanno.",
   "config.chore.WaterCrops": "Annaffiare le colture",

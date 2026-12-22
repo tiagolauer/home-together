@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "집안일마다 화면 구석에도 메시지를 표시합니다.",
   "config.spouse-preferences": "배우자 선호도",
   "config.spouse-preferences.tooltip": "배우자마다 더 좋아하는 집안일과 덜 좋아하는 집안일이 있습니다. 끄면 아래 확률만 사용합니다.",
+  "config.all-spouses": "모든 배우자가 도움",
+  "config.all-spouses.tooltip": "다중 배우자 모드를 쓰면 집에 있는 모든 배우자가 하루 한도 안에서 집안일을 합니다. 끄면 주 배우자만 돕습니다.",
   "config.birthday-friendship": "생일 선물 우정",
   "config.birthday-friendship.tooltip": "배우자가 생일 선물을 전해 줄 때 주민이 얻는 우정 포인트입니다.",
   "config.chore.WaterCrops": "농작물에 물 주기",
