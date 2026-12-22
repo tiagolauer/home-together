@@ -28,7 +28,7 @@ Your spouse only helps when they are home (in the farmhouse or on the farm) and 
 
 ## Spouse personalities
 
-Each vanilla spouse has their own way of helping. Leah waters the crops more often, Maru loves fixing fences, Shane is always with the animals, and Krobus takes care of the slimes. They also tell you about it in their own words.
+Each vanilla spouse has their own way of helping. Leah waters the crops more often, Maru loves fixing fences, Shane is always with the animals, and Krobus takes care of the slimes. Sam never makes breakfast because he can't cook, and Krobus never brings birthday presents because he stays away from villagers. They also tell you about it in their own words.
 
 A preference multiplies the chance you set: `chance = DailyChance × weight`, capped at 100%. A weight of `1` changes nothing and `0` means that spouse never does the chore. Turn `SpousePreferences` off to use only your chances.
 
