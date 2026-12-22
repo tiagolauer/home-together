@@ -53,7 +53,7 @@
   "spouse.Maru.intro.2": "Jó reggelt! Ma {{chores}}. Már tervezek is egy gépet, ami a felét elvégzi.$h",
   "spouse.Maru.chore.RepairFences": "megerősítettem a törött kerítéseket",
   "spouse.Penny.intro.1": "Remélem, nem baj, de {{chores}}. Szerettem volna egy kicsit segíteni.$h",
-  "spouse.Penny.intro.2": "Jó reggelt, drágám. Mielőtt felébredtél, {{chores}}.$h",
+  "spouse.Penny.intro.2": "Jó reggelt, édesem. Mielőtt felébredtél, {{chores}}.$h",
   "spouse.Penny.chore.MakeBreakfast": "hagytam neked reggelit a hűtőben ({{dish}}, azt hiszem, most jól sikerült)",
   "spouse.Penny.chore.BirthdayGift": "mindkettőnk nevében születésnapi ajándékot vittem {{npc}} számára",
   "spouse.Sam.intro.1": "Na, ki kelt fel korán kivételesen? Ma reggel {{chores}}!$h",

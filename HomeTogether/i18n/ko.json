@@ -53,7 +53,7 @@
   "spouse.Maru.intro.2": "좋은 아침! {{chores}}까지 해 놨어. 벌써 이 중 절반을 대신할 기계를 구상 중이야.$h",
   "spouse.Maru.chore.RepairFences": "부서진 울타리 보강하기",
   "spouse.Penny.intro.1": "괜찮을지 모르겠지만, {{chores}}까지 해 뒀어. 조금이라도 돕고 싶었거든.$h",
-  "spouse.Penny.intro.2": "좋은 아침, 자기야. 네가 일어나기 전에 {{chores}}까지 해 뒀어.$h",
+  "spouse.Penny.intro.2": "좋은 아침, 여보. 당신이 일어나기 전에 {{chores}}까지 해 뒀어.$h",
   "spouse.Penny.chore.MakeBreakfast": "냉장고에 {{dish}} 넣어 두기(이번엔 잘된 것 같아)",
   "spouse.Penny.chore.BirthdayGift": "우리 둘 이름으로 {{npc}}에게 생일 선물 갖다주기",
   "spouse.Sam.intro.1": "웬일로 일찍 일어난 사람이 누구게? {{chores}}까지 했어!$h",

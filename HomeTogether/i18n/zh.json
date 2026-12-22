@@ -53,7 +53,7 @@
   "spouse.Maru.intro.2": "早！我{{chores}}。我已经在构思一台能分担一半工作的机器了。$h",
   "spouse.Maru.chore.RepairFences": "加固了坏掉的栅栏",
   "spouse.Penny.intro.1": "希望你不介意，我{{chores}}。我想帮上一点忙。$h",
-  "spouse.Penny.intro.2": "早上好，亲爱的。我趁你还没醒，{{chores}}。$h",
+  "spouse.Penny.intro.2": "早上好，甜心。我趁你还没醒，{{chores}}。$h",
   "spouse.Penny.chore.MakeBreakfast": "把{{dish}}放进冰箱留给你了（这次应该做得不错）",
   "spouse.Penny.chore.BirthdayGift": "以我们俩的名义给{{npc}}送了生日礼物",
   "spouse.Sam.intro.1": "猜猜谁难得早起了一次？我{{chores}}！$h",
