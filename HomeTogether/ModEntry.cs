@@ -31,6 +31,9 @@ public sealed class ModEntry : Mod
     public override void Entry(IModHelper helper)
     {
         config = helper.ReadConfig<ModConfig>();
+        foreach (string name in config.UnknownChoreNames())
+            Monitor.Log($"config.json mentions unknown chore '{name}'; it is ignored. Known chores: {string.Join(NameSeparator, Enum.GetNames<ChoreId>())}.", LogLevel.Warn);
+
         runner = new ChoreRunner(ChoreCatalog.All, Monitor);
         messages = new ChoreMessages(helper.Translation);
 
@@ -201,7 +204,7 @@ public sealed class ModEntry : Mod
         if (args.Length == 0 || args[0].Equals(AllChoresArgument, StringComparison.OrdinalIgnoreCase))
             return Result<IReadOnlyList<ChoreId>>.Ok(Enum.GetValues<ChoreId>());
 
-        if (Enum.TryParse(args[0], ignoreCase: true, out ChoreId id))
+        if (Enum.TryParse(args[0], ignoreCase: true, out ChoreId id) && Enum.IsDefined(id))
             return Result<IReadOnlyList<ChoreId>>.Ok(new[] { id });
 
         return Result<IReadOnlyList<ChoreId>>.Fail($"Unknown chore '{args[0]}'.\n\n{RunCommandHelp}");

@@ -9,4 +9,6 @@ public interface IChore
     ChoreResult TryPerform(ChoreContext context);
 
     bool CanBeDoneBy(NPC spouse) => true;
+
+    bool CanBeAskedForTomorrow(Farmer farmer, NPC spouse) => true;
 }

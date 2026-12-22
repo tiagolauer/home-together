@@ -1,4 +1,5 @@
 using StardewValley;
+using StardewValley.Inventories;
 using StardewValley.Objects;
 using SObject = StardewValley.Object;
 
@@ -13,10 +14,7 @@ public sealed class RefillCrabPotsChore : IChore
 
     public ChoreResult TryPerform(ChoreContext context)
     {
-        if (context.Farmer.professions.Contains(Farmer.mariner))
-            return ChoreResult.Skipped("crab pots need no bait with the Mariner profession");
-
-        List<CrabPot> empty = FindEmptyPots();
+        List<CrabPot> empty = FindPotsWithoutBait(context.Farmer);
         if (empty.Count == 0)
             return ChoreResult.Skipped("no crab pots need bait");
 
@@ -40,12 +38,12 @@ public sealed class RefillCrabPotsChore : IChore
             new Dictionary<string, string> { [CountToken] = baited.ToString() });
     }
 
-    private static List<CrabPot> FindEmptyPots()
+    private static List<CrabPot> FindPotsWithoutBait(Farmer farmer)
     {
         List<CrabPot> pots = new();
         Utility.ForEachLocation(location =>
         {
-            pots.AddRange(location.objects.Values.OfType<CrabPot>().Where(pot => pot.bait.Value is null && pot.heldObject.Value is null));
+            pots.AddRange(location.objects.Values.OfType<CrabPot>().Where(pot => pot.heldObject.Value is null && pot.NeedsBait(farmer)));
             return true;
         });
 
@@ -60,14 +58,15 @@ public sealed class RefillCrabPotsChore : IChore
             .Prepend(Utility.getHomeOfFarmer(farmer))
             .Prepend(farm);
 
-        return locations.SelectMany(location => location.objects.Values.OfType<Chest>().Where(chest => chest.playerChest.Value));
+        return locations.SelectMany(StorageChests.In);
     }
 
     private static SObject? TakeBait(IEnumerable<Chest> chests)
     {
         foreach (Chest chest in chests)
         {
-            Item? stack = chest.Items.FirstOrDefault(item => item?.QualifiedItemId == BaitQualifiedId);
+            IInventory items = chest.GetItemsForPlayer();
+            Item? stack = items.FirstOrDefault(item => item?.QualifiedItemId == BaitQualifiedId);
             if (stack is null)
                 continue;
 
@@ -78,7 +77,7 @@ public sealed class RefillCrabPotsChore : IChore
             if (stack.Stack > 1)
                 stack.Stack--;
             else
-                chest.Items.Remove(stack);
+                items.Remove(stack);
 
             return bait;
         }

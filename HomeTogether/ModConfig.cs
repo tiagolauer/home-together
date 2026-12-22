@@ -2,6 +2,8 @@ namespace HomeTogether;
 
 public sealed class ModConfig
 {
+    private Dictionary<string, ChoreSettings?> chores = DefaultChores();
+
     public int MinHearts { get; set; } = 10;
 
     public int MaxChoresPerDay { get; set; } = 3;
@@ -20,16 +22,35 @@ public sealed class ModConfig
 
     public int DebrisPerDay { get; set; } = 10;
 
-    public Dictionary<ChoreId, ChoreSettings> Chores { get; set; } = Enum.GetValues<ChoreId>().ToDictionary(id => id, DefaultSettingsFor);
+    public Dictionary<string, ChoreSettings?> Chores
+    {
+        get => chores;
+        set => chores = value is null ? DefaultChores() : IgnoringCase(value);
+    }
+
+    public IReadOnlyList<string> UnknownChoreNames() =>
+        Chores.Keys.Except(Enum.GetNames<ChoreId>(), StringComparer.OrdinalIgnoreCase).ToList();
 
     public ChoreSettings SettingsFor(ChoreId id)
     {
-        if (Chores.TryGetValue(id, out ChoreSettings? settings))
+        if (Chores.TryGetValue(id.ToString(), out ChoreSettings? settings) && settings is not null)
             return settings;
 
         ChoreSettings created = DefaultSettingsFor(id);
-        Chores[id] = created;
+        Chores[id.ToString()] = created;
         return created;
+    }
+
+    private static Dictionary<string, ChoreSettings?> DefaultChores() =>
+        IgnoringCase(Enum.GetValues<ChoreId>().Select(id => new KeyValuePair<string, ChoreSettings?>(id.ToString(), DefaultSettingsFor(id))));
+
+    private static Dictionary<string, ChoreSettings?> IgnoringCase(IEnumerable<KeyValuePair<string, ChoreSettings?>> entries)
+    {
+        Dictionary<string, ChoreSettings?> result = new(StringComparer.OrdinalIgnoreCase);
+        foreach ((string name, ChoreSettings? settings) in entries)
+            result[name] = settings;
+
+        return result;
     }
 
     private static ChoreSettings DefaultSettingsFor(ChoreId id) => id switch

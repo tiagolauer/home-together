@@ -13,14 +13,14 @@ Vanilla spouses already do one random chore now and then. Home Together runs alo
 | WaterCrops | Waters dry crops on the farm, in the greenhouse and in garden pots inside the farmhouse | Nothing is dry; outdoor spots are skipped when it rains |
 | FeedAnimals | Fills the hay troughs in coops and barns from the silos | The silos are empty, there are no animals, or every trough is already full |
 | PetAnimals | Pets every animal not yet petted today, the same way an Auto-Petter does | Every animal was already petted |
-| FillPetBowl | Fills the pet's water bowl | The bowl is already full |
+| FillPetBowl | Fills the pet's water bowl | The bowl is already full, or you have no pet |
 | WaterSlimes | Fills the water spots in slime hutches | All spots are already full |
-| RepairFences | Restores damaged fences to full health | No fence is damaged |
+| RepairFences | Restores worn fences (below half their health) to full health | No fence is worn |
 | MakeBreakfast | Leaves a breakfast dish in the fridge | The house has no kitchen yet, or the fridge is full |
 | BirthdayGift | Brings a present to the villager whose birthday is today (once per day) | No birthday, it is the spouse's own, you have not met them, or a present was already brought today |
 | CollectAnimalProducts *(off by default)* | Picks up eggs and other products from the coop floor, milks and shears the animals, and stores everything in a chest inside the same building | The building has no chest, the chest is full, or it has an Auto-Grabber |
 | ClearDebris *(off by default)* | Removes up to `DebrisPerDay` weeds, plain stones and twigs from the farm. Ore nodes, geodes and other special rocks are left alone. You get no fiber or stone from them | Nothing to clear |
-| RefillCrabPots *(off by default)* | Puts bait in empty crab pots anywhere, using regular Bait from chests on your farm (never Deluxe, Magic or targeted bait) | You have the Mariner profession, no pot is empty, or there is no regular Bait in your farm chests |
+| RefillCrabPots *(off by default)* | Puts bait in empty crab pots anywhere, using regular Bait from chests on your farm (never Deluxe, Magic or targeted bait) | The pot's owner has the Luremaster profession, no pot is empty, or there is no regular Bait in your farm chests |
 
 The last three are off by default because they overlap with automation mods such as Automate, and they make the game easier. Turn them on in the config if you want them.
 
@@ -85,13 +85,13 @@ Spouse preferences and lines live in the asset `Mods/Alaska.HomeTogether/Spouses
 
 - The key is the NPC's internal name. The `Default` entry is used for anything a spouse leaves out, field by field and chore by chore.
 - `ChoreWeights`: chore name to weight. Missing chores use `1`.
-- `Intro`: whole lines; one is picked at random. `{chores}` becomes the list of chores done. Portrait commands like `$h` go here, at the end.
+- `Intro`: whole lines; one is picked at random. `{chores}` becomes the list of chores done; a line without it says nothing about the chores. Portrait commands like `$h` go here, at the end.
 - `Chores`: chore name to one or more short past-tense phrases that fit inside the intro. `MakeBreakfast` can use `{dish}` and `BirthdayGift` can use `{npc}`.
 - Use single braces (`{chores}`): Content Patcher reads `{{...}}` as its own tokens and rejects the patch.
 - Chore names: `WaterCrops`, `FeedAnimals`, `PetAnimals`, `FillPetBowl`, `WaterSlimes`, `RepairFences`, `MakeBreakfast`, `BirthdayGift`, `CollectAnimalProducts`, `ClearDebris`, `RefillCrabPots`. `CollectAnimalProducts`, `ClearDebris` and `RefillCrabPots` can use `{count}`.
 - `Accept` and `Refuse`: whole lines your spouse says when you ask for help and they agree or refuse.
 - Conditions such as hearts, season or weather go in Content Patcher's `When`.
-- Mistakes (an unknown chore, a negative weight) show as a warning in the SMAPI log, and the default is used instead.
+- Mistakes (an unknown chore, a negative weight) show as a warning in the SMAPI log the first time that spouse helps or is asked for help, and the default is used instead.
 
 The asset is read once each morning, so conditional edits take effect the next day.
 

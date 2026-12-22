@@ -10,11 +10,11 @@ public sealed class FillPetBowlChore : IChore
     {
         List<PetBowl> emptyBowls = context.Farm.buildings
             .OfType<PetBowl>()
-            .Where(bowl => !bowl.watered.Value)
+            .Where(bowl => bowl.HasPet() && !bowl.watered.Value)
             .ToList();
 
         if (emptyBowls.Count == 0)
-            return ChoreResult.Skipped("no empty pet bowls");
+            return ChoreResult.Skipped("no pet has an empty bowl");
 
         foreach (PetBowl bowl in emptyBowls)
             bowl.watered.Value = true;

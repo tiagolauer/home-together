@@ -22,6 +22,8 @@ public sealed class ChoreRunner
     public IReadOnlyList<CompletedChore> RunDay(ChoreDay day, IReadOnlyList<ChoreHelper> helpers, AssignedRequest? request)
     {
         List<CompletedChore> completed = new();
+        if (day.Config.MaxChoresPerDay <= 0)
+            return completed;
 
         IChore? requestedChore = request is null ? null : chores.FirstOrDefault(chore => chore.Id == request.Chore);
         if (request is not null && requestedChore is not null)

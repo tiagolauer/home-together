@@ -35,12 +35,12 @@ Update this file in the same commit whenever a chore, setting, message, command 
 | PetAnimals | Unpetted animals auto-petted (`wasAutoPet`) | `HomeTogether/Chores/PetAnimalsChore.cs` |
 | FillPetBowl | Pet bowl full | `HomeTogether/Chores/FillPetBowlChore.cs` |
 | WaterSlimes | Slime hutch water spots full | `HomeTogether/Chores/WaterSlimesChore.cs` |
-| RepairFences | Damaged fences back to full health | `HomeTogether/Chores/RepairFencesChore.cs` |
+| RepairFences | Fences below half their health back to full health | `HomeTogether/Chores/RepairFencesChore.cs` |
 | MakeBreakfast | Breakfast dish in the fridge | `HomeTogether/Chores/MakeBreakfastChore.cs` |
 | BirthdayGift | Birthday villager gains friendship, once per day (`modData`) | `HomeTogether/Chores/BirthdayGiftChore.cs` |
 | CollectAnimalProducts (off by default) | Floor products and milk/wool from animal houses into a chest in the same building; skipped with an Auto-Grabber | `HomeTogether/Chores/CollectAnimalProductsChore.cs` |
 | ClearDebris (off by default) | Up to `DebrisPerDay` weeds, stones and twigs removed from the farm, no drops | `HomeTogether/Chores/ClearDebrisChore.cs` |
-| RefillCrabPots (off by default) | Bait from farm chests into empty crab pots in every location; skipped with Mariner | `HomeTogether/Chores/RefillCrabPotsChore.cs` |
+| RefillCrabPots (off by default) | Bait from farm chests into empty crab pots in every location; skipped for pots whose owner is a Luremaster | `HomeTogether/Chores/RefillCrabPotsChore.cs` |
 
 ## How to verify
 
