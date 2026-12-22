@@ -67,7 +67,7 @@
   "spouse.Shane.chore.PetAnimals": "я немного побыл с животными, особенно с курами",
   "spouse.Krobus.intro.1": "Солнце ещё не взошло, и вот: {{chores}}. Люди спят очень долго.$h",
   "spouse.Krobus.intro.2": "Сделано: {{chores}}. Хорошо, когда есть дом, о котором можно заботиться.$h",
-  "spouse.Krobus.chore.WaterSlimes": "у слаймов свежая вода. Кажется, я им понравился",
+  "spouse.Krobus.chore.WaterSlimes": "у слаймов свежая вода (кажется, я им понравился)",
 
   "request.question": "{{spouse}}: попросить о помощи завтра?",
   "request.more": "Что-нибудь другое...",

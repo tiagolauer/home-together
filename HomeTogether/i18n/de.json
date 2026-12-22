@@ -67,7 +67,7 @@
   "spouse.Shane.chore.PetAnimals": "etwas Zeit mit den Tieren verbracht, vor allem mit den Hühnern",
   "spouse.Krobus.intro.1": "Die Sonne war noch nicht aufgegangen, also habe ich {{chores}}. Menschen schlafen sehr lange.$h",
   "spouse.Krobus.intro.2": "Ich habe {{chores}}. Es ist schön, ein Zuhause zu haben, um das man sich kümmern kann.$h",
-  "spouse.Krobus.chore.WaterSlimes": "den Schleimen frisches Wasser gegeben. Sie schienen mich zu mögen",
+  "spouse.Krobus.chore.WaterSlimes": "den Schleimen frisches Wasser gegeben (sie schienen mich zu mögen)",
 
   "request.question": "{{spouse}} bitten, morgen bei etwas zu helfen?",
   "request.more": "Etwas anderes...",
