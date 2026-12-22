@@ -1,12 +1,21 @@
 using HomeTogether.Spouses;
 using StardewModdingAPI;
 using StardewValley;
+using StardewValley.BellsAndWhistles;
 
 namespace HomeTogether.Requests;
 
 public sealed class ChoreRequestMenu
 {
-    private const int ChoresPerPage = 5;
+    private const int MaxChoresPerPage = 5;
+    private const int MinChoresPerPage = 1;
+    private const int MaxDialogueWidth = 1200;
+    private const int DialogueSideMargin = 64;
+    private const int DialogueBottomMargin = 64;
+    private const int DialogueTopMargin = 32;
+    private const int TextWidthPadding = 16;
+    private const int ResponseSpacing = 16;
+    private const int QuestionPadding = 40;
     private const string MoreAnswer = "more";
     private const string NotNowAnswer = "cancel";
     private const string PageSeparator = ":";
@@ -31,7 +40,7 @@ public sealed class ChoreRequestMenu
         ShowPage(spouse, 0);
     }
 
-    private void ShowPage(NPC spouse, int page)
+    private void ShowPage(NPC spouse, int first)
     {
         List<ChoreId> offered = ChoreCatalog.All
             .Where(chore => config().SettingsFor(chore.Id).Enabled && chore.CanBeAskedForTomorrow(Game1.player, spouse))
@@ -40,26 +49,54 @@ public sealed class ChoreRequestMenu
         if (offered.Count == 0)
             return;
 
+        int start = Math.Clamp(first, 0, offered.Count - 1);
+        string question = translations.Get("request.question", new Dictionary<string, string> { [SpouseToken] = spouse.displayName }).ToString();
+        int width = DialogueWidth();
+        Response[] responses = Enumerable.Range(MinChoresPerPage, MaxChoresPerPage - MinChoresPerPage + 1)
+            .Reverse()
+            .Select(count => PageResponses(offered, start, count))
+            .FirstOrDefault(page => Fits(question, page, width))
+            ?? PageResponses(offered, start, MinChoresPerPage);
+
+        GameLocation location = Game1.currentLocation;
+        location.lastQuestionKey = null;
+        location.afterQuestion = (who, answer) => OnAnswer(who, spouse, answer);
+        Game1.drawObjectQuestionDialogue(question, responses, width);
+    }
+
+    private Response[] PageResponses(IReadOnlyList<ChoreId> offered, int start, int count)
+    {
         List<Response> responses = offered
-            .Skip(page * ChoresPerPage)
-            .Take(ChoresPerPage)
+            .Skip(start)
+            .Take(count)
             .Select(id => new Response(id.ToString(), T($"config.chore.{id}")))
             .ToList();
 
-        if ((page + 1) * ChoresPerPage < offered.Count)
-            responses.Add(new Response(MoreAnswer + PageSeparator + (page + 1), T("request.more")));
+        int next = start + count;
+        if (next < offered.Count)
+            responses.Add(new Response(MoreAnswer + PageSeparator + next, T("request.more")));
 
         responses.Add(new Response(NotNowAnswer, T("request.not-now")));
+        return responses.ToArray();
+    }
 
-        string question = translations.Get("request.question", new Dictionary<string, string> { [SpouseToken] = spouse.displayName }).ToString();
-        Game1.currentLocation.createQuestionDialogue(question, responses.ToArray(), (who, answer) => OnAnswer(who, spouse, answer));
+    private static int DialogueWidth() => Math.Min(MaxDialogueWidth, Game1.uiViewport.Width - DialogueSideMargin * 2);
+
+    private static bool Fits(string question, IEnumerable<Response> responses, int width)
+    {
+        int textWidth = width - TextWidthPadding;
+        int height = SpriteText.getHeightOfString(question, textWidth)
+            + responses.Sum(response => SpriteText.getHeightOfString(response.responseText, textWidth) + ResponseSpacing)
+            + QuestionPadding;
+
+        return height <= Game1.uiViewport.Height - DialogueBottomMargin - DialogueTopMargin;
     }
 
     private void OnAnswer(Farmer farmer, NPC spouse, string answer)
     {
-        if (answer.StartsWith(MoreAnswer + PageSeparator) && int.TryParse(answer[(MoreAnswer.Length + PageSeparator.Length)..], out int page))
+        if (answer.StartsWith(MoreAnswer + PageSeparator) && int.TryParse(answer[(MoreAnswer.Length + PageSeparator.Length)..], out int next))
         {
-            DelayedAction.functionAfterDelay(() => ShowPage(spouse, page), 0);
+            DelayedAction.functionAfterDelay(() => ShowPage(spouse, next), 0);
             return;
         }
 
