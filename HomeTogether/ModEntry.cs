@@ -106,22 +106,32 @@ public sealed class ModEntry : Mod
         if (saved is null)
             return null;
 
-        string? asked = saved.SpouseName ?? SpouseRoster.MainSpouseOf(farmer)?.Name;
+        string? asked = AskedSpouseOf(farmer, saved);
         ChoreHelper? helper = helpers.FirstOrDefault(candidate => candidate.Spouse.Name == asked);
-        if (helper is null)
+        if (helper is not null)
         {
-            CarryOverRequest(farmer, saved);
-            return null;
+            Monitor.Log($"{helper.Spouse.Name} starts with the requested chore {saved.Chore}.", LogLevel.Trace);
+            return new AssignedRequest(saved.Chore, helper);
         }
 
-        Monitor.Log($"{helper.Spouse.Name} starts with the requested chore {saved.Chore}.", LogLevel.Trace);
-        return new AssignedRequest(saved.Chore, helper);
+        CarryOverRequest(farmer, saved);
+        return null;
     }
+
+    private static string? AskedSpouseOf(Farmer farmer, SavedRequest saved) =>
+        saved.SpouseName ?? SpouseRoster.MainSpouseOf(farmer)?.Name;
 
     private void CarryOverRequest(Farmer farmer, SavedRequest? saved)
     {
         if (saved is null)
             return;
+
+        string? asked = AskedSpouseOf(farmer, saved);
+        if (asked is null || SpouseRoster.CandidateNamed(farmer, config, asked) is null)
+        {
+            Monitor.Log($"Dropped {farmer.Name}'s request for {saved.Chore}: {asked ?? "nobody"} can no longer help.", LogLevel.Trace);
+            return;
+        }
 
         ChoreRequestStore.SaveForTomorrow(farmer, saved);
         Monitor.Log($"Kept {farmer.Name}'s request for {saved.Chore} until tomorrow.", LogLevel.Trace);
@@ -245,7 +255,7 @@ public sealed class ModEntry : Mod
             return;
 
         NPC? spouse = SpouseRoster.CandidateNamed(Game1.player, config, speaker.Name);
-        if (spouse is null || ChoreRequestStore.AcceptedToday(Game1.player) || ChoreRequestStore.AskedToday(Game1.player, spouse))
+        if (spouse is null || ChoreRequestStore.DoneAskingToday(Game1.player) || ChoreRequestStore.AskedToday(Game1.player, spouse))
             return;
 
         if (Game1.player.getFriendshipHeartLevelForNPC(spouse.Name) < config.MinHearts)

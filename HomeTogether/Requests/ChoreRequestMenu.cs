@@ -60,6 +60,12 @@ public sealed class ChoreRequestMenu
             return;
         }
 
+        if (answer == NotNowAnswer)
+        {
+            ChoreRequestStore.StopAskingToday(farmer);
+            return;
+        }
+
         if (!Enum.TryParse(answer, out ChoreId id))
             return;
 

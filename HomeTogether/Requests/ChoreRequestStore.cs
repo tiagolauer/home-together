@@ -7,14 +7,19 @@ public static class ChoreRequestStore
     private const string RequestedChoreKey = "Alaska.HomeTogether/RequestedChore";
     private const string RequestedForDayKey = "Alaska.HomeTogether/RequestedForDay";
     private const string RequestedSpouseKey = "Alaska.HomeTogether/RequestedSpouse";
-    private const string AskedOnDayKeyPrefix = "Alaska.HomeTogether/AskedOnDay/";
-    private const string AcceptedOnDayKey = "Alaska.HomeTogether/AcceptedOnDay";
+    private const string DoneAskingOnDayKey = "Alaska.HomeTogether/AskedOnDay";
+    private const string AskedOnDayKeyPrefix = DoneAskingOnDayKey + "/";
 
     public static int Today => Game1.Date.TotalDays;
 
     public static bool AskedToday(Farmer farmer, NPC spouse) => ReadDay(farmer, AskedOnDayKeyPrefix + spouse.Name) == Today;
 
-    public static bool AcceptedToday(Farmer farmer) => ReadDay(farmer, AcceptedOnDayKey) == Today;
+    public static bool DoneAskingToday(Farmer farmer) => ReadDay(farmer, DoneAskingOnDayKey) == Today;
+
+    public static void StopAskingToday(Farmer farmer)
+    {
+        farmer.modData[DoneAskingOnDayKey] = Today.ToString();
+    }
 
     public static void MarkAsked(Farmer farmer, NPC spouse)
     {
@@ -24,7 +29,7 @@ public static class ChoreRequestStore
     public static void Accept(Farmer farmer, ChoreId id, NPC spouse)
     {
         SaveForTomorrow(farmer, new SavedRequest(id, spouse.Name));
-        farmer.modData[AcceptedOnDayKey] = Today.ToString();
+        StopAskingToday(farmer);
     }
 
     public static void SaveForTomorrow(Farmer farmer, SavedRequest request)

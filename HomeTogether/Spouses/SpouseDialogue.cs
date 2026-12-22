@@ -70,8 +70,11 @@ public sealed class SpouseDialogue
 
     public void OnSaving(object? sender, SavingEventArgs e)
     {
-        foreach (NPC spouse in Game1.getAllFarmers().SelectMany(SpouseRoster.SpousesOf))
-            spouse.currentMarriageDialogue.RemoveWhere(IsChoreLine);
+        Utility.ForEachVillager(villager =>
+        {
+            villager.currentMarriageDialogue.RemoveWhere(IsChoreLine);
+            return true;
+        });
     }
 
     private void Queue(Farmer farmer, NPC spouse, string text)
