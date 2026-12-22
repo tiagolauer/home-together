@@ -47,6 +47,7 @@ public sealed class ConfigMenu
         api.AddSectionTitle(manifest, () => T("config.section.general"));
         api.AddNumberOption(manifest, () => current().MinHearts, value => current().MinHearts = value, () => T("config.min-hearts"), () => T("config.min-hearts.tooltip"), 0, MaxHearts);
         api.AddNumberOption(manifest, () => current().MaxChoresPerDay, value => current().MaxChoresPerDay = value, () => T("config.max-chores"), () => T("config.max-chores.tooltip"), 1, Enum.GetValues<ChoreId>().Length);
+        api.AddBoolOption(manifest, () => current().AllSpousesHelp, value => current().AllSpousesHelp = value, () => T("config.all-spouses"), () => T("config.all-spouses.tooltip"));
         api.AddBoolOption(manifest, () => current().SpouseDialogue, value => current().SpouseDialogue = value, () => T("config.spouse-dialogue"), () => T("config.spouse-dialogue.tooltip"));
         api.AddBoolOption(manifest, () => current().SpousePreferences, value => current().SpousePreferences = value, () => T("config.spouse-preferences"), () => T("config.spouse-preferences.tooltip"));
         api.AddBoolOption(manifest, () => current().AllowRequests, value => current().AllowRequests = value, () => T("config.allow-requests"), () => T("config.allow-requests.tooltip"));

@@ -6,6 +6,8 @@ public sealed class ModConfig
 
     public int MaxChoresPerDay { get; set; } = 3;
 
+    public bool AllSpousesHelp { get; set; } = true;
+
     public bool SpouseDialogue { get; set; } = true;
 
     public bool SpousePreferences { get; set; } = true;
