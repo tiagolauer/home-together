@@ -33,7 +33,10 @@ public sealed class ChoreRequestMenu
 
     private void ShowPage(NPC spouse, int page)
     {
-        List<ChoreId> offered = Enum.GetValues<ChoreId>().Where(id => config().SettingsFor(id).Enabled).ToList();
+        List<ChoreId> offered = ChoreCatalog.All
+            .Where(chore => config().SettingsFor(chore.Id).Enabled && chore.CanBeAskedForTomorrow(Game1.player, spouse))
+            .Select(chore => chore.Id)
+            .ToList();
         if (offered.Count == 0)
             return;
 
