@@ -31,7 +31,7 @@ public sealed class BirthdayGiftChore : IChore
         if (!context.Farmer.friendshipData.ContainsKey(birthdayNpc.Name))
             return ChoreResult.Skipped($"the farmer has not met {birthdayNpc.Name}");
 
-        context.Farmer.changeFriendship(context.Config.BirthdayGiftFriendship, birthdayNpc);
+        context.Farmer.changeFriendship(Math.Max(0, context.Config.BirthdayGiftFriendship), birthdayNpc);
         context.Farmer.modData[GiftDayKey] = today;
 
         return ChoreResult.Done(

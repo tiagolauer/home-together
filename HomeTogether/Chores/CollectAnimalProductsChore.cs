@@ -10,6 +10,8 @@ public sealed class CollectAnimalProductsChore : IChore
 {
     private const string AutoGrabberQualifiedId = "(BC)165";
     private const string CountToken = "count";
+    private const int NormalYield = 1;
+    private const int AnimalCrackerYield = 2;
 
     public ChoreId Id => ChoreId.CollectAnimalProducts;
 
@@ -28,7 +30,7 @@ public sealed class CollectAnimalProductsChore : IChore
         int withoutChest = 0;
         foreach (AnimalHouse house in houses.Where(house => !HasAutoGrabber(house)))
         {
-            Chest? chest = FindChest(house);
+            Chest? chest = StorageChests.In(house).FirstOrDefault();
             if (chest is null)
             {
                 withoutChest++;
@@ -49,9 +51,6 @@ public sealed class CollectAnimalProductsChore : IChore
     private static bool HasAutoGrabber(AnimalHouse house) =>
         house.objects.Values.Any(item => item.QualifiedItemId == AutoGrabberQualifiedId);
 
-    private static Chest? FindChest(AnimalHouse house) =>
-        house.objects.Values.OfType<Chest>().FirstOrDefault(chest => chest.playerChest.Value);
-
     private static int CollectFloorProducts(AnimalHouse house, Chest chest)
     {
         List<KeyValuePair<Vector2, SObject>> products = house.objects.Pairs
@@ -61,15 +60,16 @@ public sealed class CollectAnimalProductsChore : IChore
         int stored = 0;
         foreach ((Vector2 tile, SObject product) in products)
         {
+            int amount = product.Stack;
             product.IsSpawnedObject = false;
-            if (chest.addItem(product) is not null)
+            if (!StorageChests.TryStore(chest, product))
             {
                 product.IsSpawnedObject = true;
-                break;
+                continue;
             }
 
             house.objects.Remove(tile);
-            stored++;
+            stored += amount;
         }
 
         return stored;
@@ -80,13 +80,15 @@ public sealed class CollectAnimalProductsChore : IChore
         int stored = 0;
         foreach (FarmAnimal animal in house.animals.Values.Where(IsReadyForTool))
         {
-            Item product = ItemRegistry.Create(animal.currentProduce.Value, 1, animal.produceQuality.Value);
-            if (chest.addItem(product) is not null)
-                break;
+            int amount = animal.hasEatenAnimalCracker.Value ? AnimalCrackerYield : NormalYield;
+            Item product = ItemRegistry.Create(animal.currentProduce.Value, amount, animal.produceQuality.Value);
+            if (!StorageChests.TryStore(chest, product))
+                continue;
 
+            animal.HandleStatsOnProduceCollected(product, (uint)amount);
             animal.currentProduce.Value = null;
             animal.ReloadTextureIfNeeded();
-            stored++;
+            stored += amount;
         }
 
         return stored;

@@ -35,22 +35,17 @@ public sealed class WaterCropsChore : IChore
         if (location.IsOutdoors && Game1.IsRainingHere(location))
             return 0;
 
-        IEnumerable<HoeDirt> groundSoil = location.terrainFeatures.Values.OfType<HoeDirt>();
-        IEnumerable<HoeDirt> potSoil = location.objects.Values
-            .OfType<IndoorPot>()
-            .Select(pot => pot.hoeDirt.Value)
-            .OfType<HoeDirt>();
-
-        int watered = 0;
-        foreach (HoeDirt dirt in groundSoil.Concat(potSoil))
-        {
-            if (dirt.crop is null || dirt.state.Value != HoeDirt.dry)
-                continue;
-
+        List<HoeDirt> drySoil = location.terrainFeatures.Values.OfType<HoeDirt>().Where(IsThirsty).ToList();
+        foreach (HoeDirt dirt in drySoil)
             dirt.state.Value = HoeDirt.watered;
-            watered++;
-        }
 
-        return watered;
+        List<IndoorPot> dryPots = location.objects.Values.OfType<IndoorPot>().Where(pot => IsThirsty(pot.hoeDirt.Value)).ToList();
+        foreach (IndoorPot pot in dryPots)
+            pot.Water();
+
+        return drySoil.Count + dryPots.Count;
     }
+
+    private static bool IsThirsty(HoeDirt? dirt) =>
+        dirt?.crop is { dead.Value: false } && dirt.state.Value == HoeDirt.dry && dirt.needsWatering();
 }

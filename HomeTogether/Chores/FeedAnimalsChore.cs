@@ -10,9 +10,6 @@ public sealed class FeedAnimalsChore : IChore
 
     public ChoreResult TryPerform(ChoreContext context)
     {
-        if (context.Farm.piecesOfHay.Value <= 0)
-            return ChoreResult.Skipped("no hay in the silos");
-
         List<AnimalHouse> houses = context.Farm.buildings
             .Select(building => building.GetIndoors())
             .OfType<AnimalHouse>()
@@ -25,7 +22,7 @@ public sealed class FeedAnimalsChore : IChore
         int filled = houses.Sum(FillTroughs);
 
         return filled == 0
-            ? ChoreResult.Skipped("every trough was already full")
+            ? ChoreResult.Skipped("every trough was already full or the silos are empty")
             : ChoreResult.Done($"filled {filled} troughs in {houses.Count} buildings");
     }
 

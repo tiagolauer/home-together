@@ -7,7 +7,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AssemblyName>HomeTogether</AssemblyName>
     <RootNamespace>HomeTogether</RootNamespace>
-    <Version>2.2.1</Version>
+    <Version>2.2.2</Version>
     <EnableHarmony>false</EnableHarmony>
   </PropertyGroup>
 

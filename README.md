@@ -13,14 +13,14 @@ Vanilla spouses already do one random chore now and then. Home Together runs alo
 | WaterCrops | Waters dry crops on the farm, in the greenhouse and in garden pots inside the farmhouse | Nothing is dry; outdoor spots are skipped when it rains |
 | FeedAnimals | Fills the hay troughs in coops and barns from the silos | The silos are empty, there are no animals, or every trough is already full |
 | PetAnimals | Pets every animal not yet petted today, the same way an Auto-Petter does | Every animal was already petted |
-| FillPetBowl | Fills the pet's water bowl | The bowl is already full |
+| FillPetBowl | Fills the pet's water bowl | The bowl is already full, or you have no pet |
 | WaterSlimes | Fills the water spots in slime hutches | All spots are already full |
-| RepairFences | Restores damaged fences to full health | No fence is damaged |
+| RepairFences | Restores worn fences (below half their health) to full health | No fence is worn |
 | MakeBreakfast | Leaves a breakfast dish in the fridge | The house has no kitchen yet, or the fridge is full |
 | BirthdayGift | Brings a present to the villager whose birthday is today (once per day) | No birthday, it is the spouse's own, you have not met them, or a present was already brought today |
 | CollectAnimalProducts *(off by default)* | Picks up eggs and other products from the coop floor, milks and shears the animals, and stores everything in a chest inside the same building | The building has no chest, the chest is full, or it has an Auto-Grabber |
 | ClearDebris *(off by default)* | Removes up to `DebrisPerDay` weeds, plain stones and twigs from the farm. Ore nodes, geodes and other special rocks are left alone. You get no fiber or stone from them | Nothing to clear |
-| RefillCrabPots *(off by default)* | Puts bait in empty crab pots anywhere, using regular Bait from chests on your farm (never Deluxe, Magic or targeted bait) | You have the Mariner profession, no pot is empty, or there is no regular Bait in your farm chests |
+| RefillCrabPots *(off by default)* | Puts bait in empty crab pots anywhere, using regular Bait from chests on your farm (never Deluxe, Magic or targeted bait) | The pot's owner has the Luremaster profession, no pot is empty, or there is no regular Bait in your farm chests |
 
 The last three are off by default because they overlap with automation mods such as Automate, and they make the game easier. Turn them on in the config if you want them.
 
