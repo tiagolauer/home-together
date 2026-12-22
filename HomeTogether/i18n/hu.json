@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "Minden házimunkánál üzenet is megjelenik a képernyő sarkában.",
   "config.spouse-preferences": "Házastárs preferenciái",
   "config.spouse-preferences.tooltip": "Minden házastárs bizonyos házimunkákat szívesebben végez, másokat kevésbé. Kikapcsolva csak az alábbi esélyek számítanak.",
+  "config.all-spouses": "Minden házastárs segít",
+  "config.all-spouses.tooltip": "Több házastársat engedő moddal minden otthon lévő házastárs végezhet házimunkát, a napi kereten belül. Kikapcsolva: csak a fő házastárs segít.",
   "config.birthday-friendship": "Születésnapi barátság",
   "config.birthday-friendship.tooltip": "A falusi által kapott barátságpontok, amikor a házastársad születésnapi ajándékot visz neki.",
   "config.chore.WaterCrops": "Növények öntözése",

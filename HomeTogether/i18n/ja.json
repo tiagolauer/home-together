@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "家事ごとに画面の隅にもメッセージを表示します。",
   "config.spouse-preferences": "配偶者の好み",
   "config.spouse-preferences.tooltip": "配偶者ごとに好きな家事と苦手な家事があります。オフにすると下の確率だけを使います。",
+  "config.all-spouses": "配偶者全員が手伝う",
+  "config.all-spouses.tooltip": "複数配偶者MODを使うと、家にいる配偶者全員が1日の上限内で家事をします。オフ：メインの配偶者だけが手伝います。",
   "config.birthday-friendship": "誕生日プレゼントの友好度",
   "config.birthday-friendship.tooltip": "配偶者が誕生日プレゼントを届けたとき、村人が得る友好度ポイント。",
   "config.chore.WaterCrops": "作物の水やり",

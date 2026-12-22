@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "Affiche aussi un message dans le coin de l'écran pour chaque tâche.",
   "config.spouse-preferences": "Préférences du conjoint",
   "config.spouse-preferences.tooltip": "Chaque conjoint préfère certaines tâches et en évite d'autres. Désactive pour n'utiliser que les chances ci-dessous.",
+  "config.all-spouses": "Tous les conjoints aident",
+  "config.all-spouses.tooltip": "Avec un mod à plusieurs conjoints, chaque conjoint à la maison peut faire des tâches, dans la limite par jour. Désactivé : seul ton conjoint principal aide.",
   "config.birthday-friendship": "Amitié d'anniversaire",
   "config.birthday-friendship.tooltip": "Points d'amitié gagnés par le villageois quand ton conjoint lui apporte un cadeau d'anniversaire.",
   "config.chore.WaterCrops": "Arroser les cultures",

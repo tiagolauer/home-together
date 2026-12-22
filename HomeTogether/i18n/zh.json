@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "每完成一项家务，也在屏幕角落显示一条消息。",
   "config.spouse-preferences": "配偶偏好",
   "config.spouse-preferences.tooltip": "每位配偶都更倾向于某些家务，而不太愿意做另一些。关闭后只使用下方的概率。",
+  "config.all-spouses": "所有配偶都帮忙",
+  "config.all-spouses.tooltip": "使用多配偶模组时，在家的每位配偶都可以做家务，总数不超过每日上限。关闭：只有主要配偶帮忙。",
   "config.birthday-friendship": "生日礼物友谊值",
   "config.birthday-friendship.tooltip": "配偶送去生日礼物时，村民获得的友谊点数。",
   "config.chore.WaterCrops": "给作物浇水",

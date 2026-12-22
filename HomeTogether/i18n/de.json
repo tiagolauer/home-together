@@ -112,6 +112,8 @@
   "config.hud-messages.tooltip": "Zeigt für jede Aufgabe zusätzlich eine Meldung in der Bildschirmecke an.",
   "config.spouse-preferences": "Vorlieben des Ehepartners",
   "config.spouse-preferences.tooltip": "Jeder Ehepartner macht manche Aufgaben lieber als andere. Ausschalten, um nur die Chancen unten zu verwenden.",
+  "config.all-spouses": "Alle Ehepartner helfen",
+  "config.all-spouses.tooltip": "Mit einer Mod für mehrere Ehepartner kann jeder Ehepartner zu Hause Aufgaben erledigen, im Rahmen des Tageslimits. Aus: Nur dein Hauptpartner hilft.",
   "config.birthday-friendship": "Freundschaft (Geburtstag)",
   "config.birthday-friendship.tooltip": "Freundschaftspunkte, die der Dorfbewohner bekommt, wenn der Ehepartner ein Geburtstagsgeschenk bringt.",
   "config.chore.WaterCrops": "Pflanzen gießen",
