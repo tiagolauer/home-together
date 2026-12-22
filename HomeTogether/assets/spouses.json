@@ -73,6 +73,7 @@
       "FeedAnimals": 1.5,
       "RepairFences": 1.5,
       "FillPetBowl": 1.5,
+      "MakeBreakfast": 0.5,
       "ClearDebris": 1.5
     },
     "Intro": [
@@ -93,7 +94,6 @@
   },
   "Elliott": {
     "ChoreWeights": {
-      "WaterCrops": 1.5,
       "MakeBreakfast": 1.5,
       "RepairFences": 0.5,
       "RefillCrabPots": 1.5
@@ -139,6 +139,8 @@
   "Haley": {
     "ChoreWeights": {
       "BirthdayGift": 1.5,
+      "MakeBreakfast": 1.5,
+      "PetAnimals": 1.2,
       "WaterSlimes": 0.3,
       "RepairFences": 0.3,
       "ClearDebris": 0.3
@@ -147,7 +149,11 @@
       "spouse.Haley.intro.1",
       "spouse.Haley.intro.2"
     ],
-    "Chores": {},
+    "Chores": {
+      "PetAnimals": [
+        "spouse.Haley.chore.PetAnimals"
+      ]
+    },
     "Accept": [
       "spouse.Haley.accept"
     ],
@@ -235,6 +241,9 @@
       "spouse.Penny.intro.2"
     ],
     "Chores": {
+      "MakeBreakfast": [
+        "spouse.Penny.chore.MakeBreakfast"
+      ],
       "BirthdayGift": [
         "spouse.Penny.chore.BirthdayGift"
       ]
@@ -249,8 +258,9 @@
   "Sam": {
     "ChoreWeights": {
       "BirthdayGift": 1.5,
-      "RepairFences": 1.2,
-      "MakeBreakfast": 0.5
+      "WaterCrops": 0.7,
+      "RepairFences": 0.7,
+      "MakeBreakfast": 0
     },
     "Intro": [
       "spouse.Sam.intro.1",
@@ -316,7 +326,7 @@
     "ChoreWeights": {
       "WaterSlimes": 2,
       "MakeBreakfast": 0.5,
-      "BirthdayGift": 0.3
+      "BirthdayGift": 0
     },
     "Intro": [
       "spouse.Krobus.intro.1",
