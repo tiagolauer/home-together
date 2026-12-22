@@ -16,7 +16,7 @@ public sealed class SpouseDialogue
     private const string StardropMail = "CF_Spouse";
     private const string TranslationKeyFormat = "{0}:{1}";
 
-    private readonly PerScreen<string?> unsaidLine = new();
+    private readonly PerScreen<Dictionary<string, string>> unsaidLines = new(() => new Dictionary<string, string>());
 
     public SpouseDialogue(IManifest manifest)
     {
@@ -38,38 +38,40 @@ public sealed class SpouseDialogue
 
     public void SayFirst(Farmer farmer, NPC spouse, string text)
     {
-        unsaidLine.Value = text;
+        unsaidLines.Value[spouse.Name] = text;
         if (!IsWaitingToBeSaid(spouse))
             Queue(farmer, spouse, text);
     }
 
     public void OnOneSecondUpdateTicked(object? sender, OneSecondUpdateTickedEventArgs e)
     {
-        string? text = unsaidLine.Value;
-        if (text is null || !Context.IsWorldReady || Game1.activeClickableMenu is DialogueBox)
+        if (unsaidLines.Value.Count == 0 || !Context.IsWorldReady || Game1.activeClickableMenu is DialogueBox)
             return;
 
-        NPC? spouse = Game1.player.getSpouse();
-        if (spouse is null || IsWaitingToBeSaid(spouse))
-            return;
+        foreach ((string name, string text) in unsaidLines.Value)
+        {
+            NPC? spouse = Game1.getCharacterFromName(name);
+            if (spouse is null || IsWaitingToBeSaid(spouse))
+                continue;
 
-        Queue(Game1.player, spouse, text);
+            Queue(Game1.player, spouse, text);
+        }
     }
 
     public void OnMenuChanged(object? sender, MenuChangedEventArgs e)
     {
-        if (ShowsTheLine(e.NewMenu) || ShowsTheLine(e.OldMenu))
-            unsaidLine.Value = null;
+        ForgetLineOf(e.NewMenu);
+        ForgetLineOf(e.OldMenu);
     }
 
-    public void OnDayEnding(object? sender, DayEndingEventArgs e) => unsaidLine.Value = null;
+    public void OnDayEnding(object? sender, DayEndingEventArgs e) => unsaidLines.Value.Clear();
 
-    public void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e) => unsaidLine.Value = null;
+    public void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e) => unsaidLines.Value.Clear();
 
     public void OnSaving(object? sender, SavingEventArgs e)
     {
-        foreach (Farmer farmer in Game1.getAllFarmers())
-            farmer.getSpouse()?.currentMarriageDialogue.RemoveWhere(IsChoreLine);
+        foreach (NPC spouse in Game1.getAllFarmers().SelectMany(SpouseRoster.SpousesOf))
+            spouse.currentMarriageDialogue.RemoveWhere(IsChoreLine);
     }
 
     private void Queue(Farmer farmer, NPC spouse, string text)
@@ -84,15 +86,19 @@ public sealed class SpouseDialogue
         spouse.currentMarriageDialogue.Insert(FirstToSay, new MarriageDialogueReference(Name, ChoreLineKey, false, text));
     }
 
-    private bool ShowsTheLine(IClickableMenu? menu) =>
-        menu is DialogueBox { characterDialogue.TranslationKey: string key } && key == LineTranslationKey;
+    private void ForgetLineOf(IClickableMenu? menu)
+    {
+        if (menu is DialogueBox { characterDialogue: { TranslationKey: string key, speaker: NPC speaker } } && key == LineTranslationKey)
+            unsaidLines.Value.Remove(speaker.Name);
+    }
 
     private bool IsWaitingToBeSaid(NPC spouse) =>
         spouse.currentMarriageDialogue.Any(IsChoreLine)
         || spouse.CurrentDialogue.Any(dialogue => dialogue.TranslationKey == LineTranslationKey);
 
     private static bool GivesStardropOnNextTalk(Farmer farmer, NPC spouse) =>
-        farmer.friendshipData.TryGetValue(spouse.Name, out Friendship? friendship)
+        spouse.Name == farmer.spouse
+        && farmer.friendshipData.TryGetValue(spouse.Name, out Friendship? friendship)
         && friendship.Points >= StardropFriendshipPoints
         && !farmer.mailReceived.Contains(StardropMail);
 
